@@ -1,0 +1,851 @@
+{
+  "projetos": [
+    {
+      "titulo": "Futebol Feminino",
+      "slug": "amazon-futfem",
+      "visivel": true,
+      "ano": "2025",
+      "cliente": "Amazon",
+      "categoria": "Agência",
+      "capa": "",
+      "cor": "#71d998",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "texto",
+          "texto": "Em 1941, o futebol feminino foi proibido no Brasil. Na mesma época, uma música cuja letra falava sobre a garra dessas atletas nem chegou aos ouvidos do público.\n84 anos depois, criamos com a Amazon um time com 11 jogadoras brasileiras que, com toda manha e garra que têm dentro e fora do campo, regravaram a música com maestria, gravaram um filme e provaram, mais uma vez, que o futebol feminino tem lugar no campo."
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "1:1",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "dois-tercos",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "texto",
+          "texto": "Em 1941, o futebol feminino foi proibido no Brasil. Na mesma época, uma música cuja letra falava sobre a garra dessas atletas nem chegou aos ouvidos do público.\n84 anos depois, criamos com a Am"
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": [
+        {
+          "funcao": "CRIATIVOS",
+          "nomes": "Alice Beyruth, Aline Fucs, Marina Wit e Pedro Zilmer"
+        },
+        {
+          "funcao": "DCs",
+          "nomes": "Mozar Gudin e Philippe Degen"
+        },
+        {
+          "funcao": "ECD",
+          "nomes": "Pedro Corbett"
+        },
+        {
+          "funcao": "CCO",
+          "nomes": "Pernil"
+        }
+      ]
+    },
+    {
+      "titulo": "BK no cinema é de lei",
+      "slug": "cine-bk",
+      "visivel": true,
+      "ano": "2025",
+      "cliente": "Burger King",
+      "categoria": "Agência",
+      "capa": "",
+      "cor": "#e65710",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "texto",
+          "texto": "Você sabia que entrar no cinema com alimentos de fora é permitido? \nPois é, se não sabia... agora você sabe.\n\nO BK também sabe e decidiu te contar na campanha BK no Cinema ;)\n\n1x bronze no Effie Brasil 2025"
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": [
+        {
+          "funcao": "CRIATIVOS",
+          "nomes": "Alice Beyruth, Arlindo Vilhena, Áurea Ramon e Giullia Abreu"
+        },
+        {
+          "funcao": "DCs",
+          "nomes": "Mozar Gudin e Philippe Degen"
+        },
+        {
+          "funcao": "ECD",
+          "nomes": "Pedro Corbett"
+        },
+        {
+          "funcao": "CCO",
+          "nomes": "Pernil"
+        }
+      ]
+    },
+    {
+      "titulo": "BK chicken",
+      "slug": "bk-chicken",
+      "visivel": true,
+      "ano": "2025",
+      "cliente": "Burger King",
+      "categoria": "Agência",
+      "capa": "",
+      "cor": "#f9c5e8",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "texto",
+          "texto": "Sabia que o BK não pode falar \"nuggets\"? \nPois é, mas veja bem, a gente pode :)\n\nPor mais que a burocracia exista, nada pode te impedir de pedir seu BK Chicken quando ele está em promoção hmmm... crocante... irresistível..."
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": [
+        {
+          "funcao": "CRIATIVOS",
+          "nomes": "Alice Beyruth, Áurea Ramon, Carol Rosenthal e Giullia Abreu"
+        },
+        {
+          "funcao": "DC",
+          "nomes": "Thiago Bocatto"
+        },
+        {
+          "funcao": "ECDs",
+          "nomes": "Fernando Duarte e Henrique Del Lama"
+        },
+        {
+          "funcao": "CCO",
+          "nomes": "Pernil"
+        }
+      ]
+    },
+    {
+      "titulo": "Big Brother Brasil 2025",
+      "slug": "amstel-bbb",
+      "visivel": true,
+      "ano": "2025",
+      "cliente": "Amstel",
+      "categoria": "Agência",
+      "capa": "",
+      "cor": "#545454",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "texto",
+          "texto": "Em 2025, Amstel marcou presença em mais um ano de BBB e fez a pauta do dia ser mais divertida: pensar nas provas e ações de Amstel pro BBB25.\n\nA primeira prova do anjo da edição chegou botando a cerveja na mesa e mostrando que puro malte, água, lúpulo e um pouco de desespero dão uma boa prova. Até o Tadeu e o Chico Barney acharam, então alguma coisa fizemos certo."
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": [
+        {
+          "funcao": "CRIATIVOS",
+          "nomes": "Alice Beyruth, Catha Mendonça, Julia Azevedo e Marina Wit"
+        },
+        {
+          "funcao": "ECDs",
+          "nomes": "Fernando Duarte e Henrique Del Lama"
+        },
+        {
+          "funcao": "CCO",
+          "nomes": "Pernil"
+        }
+      ]
+    },
+    {
+      "titulo": "500T / dupla exposição",
+      "slug": "500t-janfev26",
+      "visivel": true,
+      "ano": "JAN/FEV 26",
+      "cliente": "Olympus Trip 35",
+      "categoria": "Fotografia",
+      "capa": "",
+      "cor": "#9e9e9e",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": []
+    },
+    {
+      "titulo": "Double X",
+      "slug": "doublex-dezfev25",
+      "visivel": true,
+      "ano": "DEZ 25/FEV 26",
+      "cliente": "Kodak M35",
+      "categoria": "Fotografia",
+      "capa": "",
+      "cor": "#71d998",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": []
+    },
+    {
+      "titulo": "Kodak Gold / sopado",
+      "slug": "kodakgold-out25",
+      "visivel": true,
+      "ano": "OUT 25",
+      "cliente": "Olympus Trip 35",
+      "categoria": "Fotografia",
+      "capa": "",
+      "cor": "#e65710",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": []
+    },
+    {
+      "titulo": "Double X",
+      "slug": "doublex-set25",
+      "visivel": true,
+      "ano": "SET 25",
+      "cliente": "Kodak M35",
+      "categoria": "Fotografia",
+      "capa": "",
+      "cor": "#f9c5e8",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": []
+    },
+    {
+      "titulo": "250D",
+      "slug": "250d-maio25",
+      "visivel": true,
+      "ano": "MAIO 25",
+      "cliente": "Kodak M35",
+      "categoria": "Fotografia",
+      "capa": "",
+      "cor": "#545454",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": []
+    },
+    {
+      "titulo": "Fotos boas, rolos ruins",
+      "slug": "fotosboas-rolosruins",
+      "visivel": true,
+      "ano": "",
+      "cliente": "Olympus Trio 35 + Kodak M35",
+      "categoria": "Fotografia",
+      "capa": "",
+      "cor": "#9e9e9e",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "terco",
+          "proporcao": "2:3",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": []
+    },
+    {
+      "titulo": "Caderno Hahnemühle A6, 140 g/m²",
+      "slug": "sketchbook-25-26",
+      "visivel": true,
+      "ano": "25/26",
+      "cliente": "Sketchbook",
+      "categoria": "Outros",
+      "capa": "",
+      "cor": "#71d998",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "4:5",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "4:5",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": []
+    },
+    {
+      "titulo": "Caderno Hahnemühle A5, 140 g/m²",
+      "slug": "sketchbook-24",
+      "visivel": true,
+      "ano": "24",
+      "cliente": "Sketchbook",
+      "categoria": "Outros",
+      "capa": "",
+      "cor": "#e65710",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "4:5",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "4:5",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": []
+    },
+    {
+      "titulo": "Carimbos",
+      "slug": "carimbos",
+      "visivel": true,
+      "ano": "24/25",
+      "cliente": "Linóleo",
+      "categoria": "Outros",
+      "capa": "",
+      "cor": "#f9c5e8",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "4:5",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "",
+          "largura": "metade",
+          "proporcao": "4:5",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        }
+      ],
+      "ficha": []
+    }
+  ]
+}

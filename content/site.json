@@ -1,0 +1,29 @@
+{
+  "site": {
+    "nome": "Alice Beyruth",
+    "cidade": "São Paulo",
+    "email": "alice.beyruth@gmail.com",
+    "descricao": "Assistente de arte na AlmapBBDO",
+    "foto": "",
+    "foto_cor": "#e65710"
+  },
+  "sobre": {
+    "texto": "Me chamo Alice Beyruth e sou assistente de arte na AlmapBBDO. Curto fotografia analógica, comer bem eeeee.... comer bem. Já trabalhei com marcas como O Boticário, Burger King, Amazon, Amstel, Johnnie Walker, Volkswagem, Pepsico e assim vai. Gosto de acreditar que sou gente fina e fui Amiga do Mercado na categoria Criação em 2025. Should this be in english? Sei lá.",
+    "retrato": "",
+    "retrato_cor": "#f9c5e8",
+    "links": [
+      {
+        "nome": "LinkedIn",
+        "url": "https://www.linkedin.com/in/alice-beyruth-640304187/"
+      },
+      {
+        "nome": "WhatsApp",
+        "url": "https://wa.me/5511991929298"
+      },
+      {
+        "nome": "Instagram",
+        "url": "https://www.instagram.com/alicebeyruth/"
+      }
+    ]
+  }
+}

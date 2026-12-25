@@ -1,0 +1,116 @@
+backend:
+  name: github
+  repo: camilaizumii-cmyk/alice-beyruth
+  branch: main
+media_folder: assets/uploads
+public_folder: /assets/uploads
+collections:
+- name: conteudo
+  label: Conteúdo
+  files:
+  - name: projetos
+    label: Projetos
+    file: projetos.json
+    format: json
+    fields:
+    - name: projetos
+      label: Projetos
+      label_singular: Projeto
+      widget: list
+      summary: '{{fields.titulo}} ({{fields.ano}})'
+      fields:
+      - {name: titulo, label: Título, widget: string}
+      - {name: slug, label: Endereço (ex. minha-campanha), widget: string, required: false}
+      - {name: visivel, label: Visível, widget: boolean, required: false, default: true}
+      - {name: ano, label: Ano ou data, widget: string, required: false}
+      - {name: cliente, label: Cliente ou câmera, widget: string, required: false}
+      - name: categoria
+        label: Categoria (vira filtro na galeria)
+        widget: select
+        required: false
+        options: [Agência, Fotografia, Outros]
+      - {name: capa, label: Capa na galeria, widget: file, required: false, choose_url: true}
+      - {name: cor, label: Cor (aparece onde não há mídia), widget: color, required: false}
+      - name: blocos
+        label: Blocos do case
+        label_singular: Bloco
+        widget: list
+        required: false
+        typeKey: tipo
+        types:
+        - name: midia
+          label: Mídia
+          widget: object
+          summary: '{{fields.largura}} {{fields.proporcao}} {{fields.url}}'
+          fields:
+          - {name: url, label: Arquivo ou link de vídeo (vazio = cor), widget: file, required: false, choose_url: true}
+          - name: largura
+            label: Largura
+            widget: select
+            required: false
+            default: inteira
+            options:
+            - {label: Inteira, value: inteira}
+            - {label: Metade, value: metade}
+            - {label: Um terço, value: terco}
+            - {label: Dois terços, value: dois-tercos}
+          - name: proporcao
+            label: Proporção
+            widget: select
+            required: false
+            default: '16:9'
+            options:
+            - {label: 16x9, value: '16:9'}
+            - {label: Original, value: auto}
+            - {label: 3x2, value: '3:2'}
+            - {label: 2x3, value: '2:3'}
+            - {label: Quadrado, value: '1:1'}
+            - {label: 4x5, value: '4:5'}
+            - {label: 9x16, value: '9:16'}
+          - {name: cor, label: Cor deste espaço (opcional), widget: color, required: false}
+          - {name: som, label: Vídeo com som e botões, widget: boolean, required: false, default: false}
+          - {name: descricao, label: Descrição da imagem, widget: string, required: false}
+        - name: texto
+          label: Texto
+          widget: object
+          summary: '{{fields.texto}}'
+          fields:
+          - {name: texto, label: Texto, widget: text, required: false}
+      - name: ficha
+        label: Ficha técnica
+        widget: list
+        required: false
+        summary: '{{fields.funcao}}'
+        fields:
+        - {name: funcao, label: Função, widget: string, required: false}
+        - {name: nomes, label: Nomes, widget: text, required: false}
+  - name: site
+    label: Site
+    file: content/site.json
+    format: json
+    fields:
+    - name: site
+      label: Geral
+      widget: object
+      fields:
+      - {name: nome, label: Nome}
+      - {name: cidade, label: Cidade ao lado do relógio, required: false}
+      - {name: email, label: E-mail}
+      - {name: descricao, label: Descrição para o Google, widget: text, required: false}
+      - {name: foto, label: Foto que cai no topo, widget: image, required: false}
+      - {name: foto_cor, label: Cor enquanto não há foto, widget: color, required: false}
+    - name: sobre
+      label: Sobre
+      widget: object
+      fields:
+      - {name: texto, label: Texto, widget: text}
+      - {name: retrato, label: Retrato (4x5), widget: image, required: false}
+      - {name: retrato_cor, label: Cor enquanto não há retrato, widget: color, required: false}
+      - name: links
+        label: Links
+        widget: list
+        required: false
+        summary: '{{fields.nome}}'
+        fields:
+        - {name: nome, label: Nome}
+        - {name: url, label: 'URL (https://...)', required: false}

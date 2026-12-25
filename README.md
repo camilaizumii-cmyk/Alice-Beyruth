@@ -1,0 +1,35 @@
+# Portfólio — Alice Beyruth
+
+Site estático, sem build: HTML, CSS e JavaScript puros. O conteúdo fica em arquivos JSON.
+
+| O que mudar | Onde |
+|---|---|
+| Projetos, capas, blocos de cada case, ficha técnica | `projetos.json` |
+| Nome, contatos, texto e fotos do "Sobre" | `content/site.json` |
+| Imagens e vídeos | `assets/uploads/` |
+| Visual | `css/style.css` |
+| Páginas e navegação | `js/app.js` |
+| Gravidade do topo | `js/hero.js` |
+
+## Trocar uma cor por uma mídia
+
+Todo espaço com o caminho vazio (`"capa": ""`, `"url": ""`, `"foto": ""`, `"retrato": ""`) mostra uma cor.
+Suba o arquivo em `assets/uploads/` e escreva o caminho, por exemplo `"url": "assets/uploads/filme.mp4"`.
+Em `url` também funciona link do YouTube ou do Vimeo.
+
+Cada case é uma lista de `blocos`, na ordem em que aparecem:
+
+- `"tipo": "midia"`: `largura` pode ser `inteira`, `metade`, `terco` ou `dois-tercos`; `proporcao` é algo como `16:9`, ou `auto` para usar a da própria imagem.
+- `"tipo": "texto"`: um parágrafo.
+
+## Painel
+
+Com o site publicado, `/admin/` abre um editor visual (Sveltia CMS) para esses mesmos arquivos. Entre com a conta do GitHub que tem acesso ao repositório.
+
+## Rodar no computador
+
+```
+python3 -m http.server 8000
+```
+
+Depois abra http://localhost:8000.
