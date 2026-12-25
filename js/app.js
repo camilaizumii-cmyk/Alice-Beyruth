@@ -99,7 +99,7 @@ function home() {
   return `
   <section class="hero">
     <h1>${word(first, .2, -.12)}${word(rest.join(' '), .55, .1)}</h1>
-    <div class="piece photo media" data-x=".85" data-tilt="-.04" style="${surface(foto, color(text(site.foto_cor)))}">${inside(foto, `Foto de ${site.nome}`, false, true)}</div>
+    <div class="piece photo media" data-x=".87" data-tilt="0" style="${surface(foto, color(text(site.foto_cor)))}">${inside(foto, `Foto de ${site.nome}`, false, true)}</div>
   </section>
   <section class="gallery" id="galeria" aria-label="Galeria">
     <div class="bar filters" role="group" aria-label="Filtrar projetos"><ul>
