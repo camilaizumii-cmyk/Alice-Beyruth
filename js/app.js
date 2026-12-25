@@ -1,4 +1,4 @@
-import { gravity } from './hero.js?v=1';
+import { gravity } from './hero.js?v=2';
 
 const app = document.getElementById('app');
 const header = document.getElementById('header');
@@ -64,9 +64,12 @@ const button = (label, attrs, tag = 'a') => `<li><${tag} class="btn" ${attrs}><s
 
 function renderHeader(project) {
   header.classList.toggle('case-bar', !!project);
+  // Cada letra é um <i> com a sua vez na animação; o leitor de tela recebe o texto inteiro.
+  const letters = value => `<span class="sr">${esc(value)}</span><span aria-hidden="true" style="display:flex">${[...value].map((c, i) => `<i style="--i:${i}">${esc(c)}</i>`).join('')}</span>`;
+  const city = text(data.site.cidade);
   header.innerHTML = `<div class="id">
-      ${project ? '' : `<p class="place">${esc(data.site.cidade)} <time></time></p>`}
-      <a class="name" href="#/" data-section="topo">${esc(data.site.nome)}</a>
+      ${project ? '' : `<p class="place">${letters(`${city} `)}<i style="--i:${city.length + 1}"><time></time></i></p>`}
+      <a class="name" href="#/" data-section="topo">${letters(text(data.site.nome))}</a>
     </div>
     <nav aria-label="Menu"><ul>
       ${button('Galeria', 'href="#/" data-section="galeria"')}
