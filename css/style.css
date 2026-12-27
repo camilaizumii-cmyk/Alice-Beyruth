@@ -89,7 +89,7 @@ main:focus{outline:0}
 .media iframe.loop{pointer-events:none}
 
 /* Sobre: texto na largura toda, foto no meio e links centralizados embaixo */
-.about{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:var(--pad);min-height:calc(100svh - var(--bar) + 1px);padding:100px var(--pad) var(--pad);scroll-margin-top:calc(var(--bar) - 1px)}
+.about{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:var(--pad);min-height:calc(100svh - var(--bar) + 1px);padding:var(--pad);scroll-margin-top:calc(var(--bar) - 1px)}
 .about>p{width:100%;font-size:var(--big);line-height:1.2;letter-spacing:var(--tight);text-wrap:pretty}
 .portrait{width:190px;aspect-ratio:190/245}
 .contacts ul{flex-wrap:wrap;justify-content:center}
