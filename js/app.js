@@ -53,6 +53,7 @@ function normalize(raw) {
     seen.add(slug);
     return {
       title, slug, client: text(p.cliente), year: text(p.ano), category: text(p.categoria),
+      text: text(p.texto), awards: text(p.reconhecimentos),
       cover: text(p.capa), color: color(text(p.cor)),
       blocks: list(p.blocos).filter(b => typeof b === 'object'),
       credits: list(p.ficha).map(c => ({ role: text(c.funcao), names: text(c.nomes) })).filter(c => c.role || c.names)
@@ -120,6 +121,7 @@ function home() {
   </section>`;
 }
 
+const ARROW = '<svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M.6 7h12.8M8.4 2l5 5-5 5"/></svg>';
 const SIZES = ['metade', 'terco', 'dois-tercos'];
 function casePage(p) {
   let slot = 0;
@@ -135,12 +137,13 @@ function casePage(p) {
   const all = data.projects, at = all.indexOf(p), n = all.length;
   const prev = all[(at - 1 + n) % n], next = all[(at + 1) % n];
   return `<article class="case">
-    <header><p>${[p.client, p.year].filter(Boolean).map(esc).join(' / ')}</p><h1>${esc(p.title)}</h1></header>
+    <header><p>${[p.client, p.year].filter(Boolean).map(esc).join(' / ')}</p><h1>${esc(p.title)}</h1>
+      ${p.text || p.awards ? `<div class="intro">${p.text ? `<p class="pre">${esc(p.text)}</p>` : ''}${p.awards ? `<p class="pre grey">${esc(p.awards)}</p>` : ''}</div>` : ''}</header>
     <div class="blocks">${blocks}</div>
-    ${p.credits.length ? `<div class="credits">${p.credits.map(c => `<div><h2>${esc(c.role)} /</h2><p class="pre">${esc(c.names)}</p></div>`).join('')}</div>` : ''}
+    ${p.credits.length ? `<dl class="credits">${p.credits.map(c => `<div><dt class="grey">${esc(c.role)}</dt><dd class="pre">${esc(c.names)}</dd></div>`).join('')}</dl>` : ''}
     ${n > 1 ? `<nav class="bar pager" aria-label="Projetos">
-      <a class="btn prev" href="#/projeto/${esc(prev.slug)}" aria-label="Anterior: ${esc(prev.title)}">&lt; ${esc(prev.title)}</a>
-      <a class="btn next" href="#/projeto/${esc(next.slug)}" aria-label="Próximo: ${esc(next.title)}">${esc(next.title)} &gt;</a></nav>` : ''}
+      <a class="btn prev" href="#/projeto/${esc(prev.slug)}" aria-label="Anterior: ${esc(prev.title)}">${ARROW}${esc(prev.title)}</a>
+      <a class="btn next" href="#/projeto/${esc(next.slug)}" aria-label="Próximo: ${esc(next.title)}">${esc(next.title)}${ARROW}</a></nav>` : ''}
   </article>`;
 }
 

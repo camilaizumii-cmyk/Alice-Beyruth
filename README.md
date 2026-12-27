@@ -17,10 +17,12 @@ Todo espaço com o caminho vazio (`"capa": ""`, `"url": ""`, `"foto": ""`, `"ret
 Suba o arquivo em `assets/uploads/` e escreva o caminho, por exemplo `"url": "assets/uploads/filme.mp4"`.
 Em `url` também funciona link do YouTube ou do Vimeo.
 
+O texto do case fica em `texto`, ao lado do título, e os prêmios em `reconhecimentos`, em cinza logo abaixo dele.
+
 Cada case é uma lista de `blocos`, na ordem em que aparecem:
 
 - `"tipo": "midia"`: `largura` pode ser `inteira`, `metade`, `terco` ou `dois-tercos`; `proporcao` é algo como `16:9`, ou `auto` para usar a da própria imagem.
-- `"tipo": "texto"`: um parágrafo.
+- `"tipo": "texto"`: um parágrafo entre as mídias (opcional).
 
 ## Painel
 

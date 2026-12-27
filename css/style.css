@@ -95,9 +95,13 @@ main:focus{outline:0}
 .portrait{width:209px;aspect-ratio:190/245}
 .contacts ul{flex-wrap:wrap;justify-content:center}
 
-/* Case */
+/* Case: título à esquerda e texto a partir do meio da tela, na mesma linha.
+   O meio é o mesmo das mídias em metade, e a ficha segue as mesmas colunas. */
 .case{padding:calc(var(--bar) + var(--pad)) var(--pad) 0}
-.case header{margin-bottom:var(--pad)}
+.case header{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);align-items:baseline;margin-bottom:var(--block)}
+.case header:not(:has(.intro)){margin-bottom:var(--pad)}
+.case header>:first-child{grid-column:1/-1}
+.intro{display:grid;gap:var(--pad);max-width:44em;text-wrap:pretty}
 .case h1{margin-top:var(--gap);font-size:var(--big);line-height:1.2;letter-spacing:var(--tight);text-wrap:balance}
 .blocks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap)}
 .blocks>*{grid-column:span 6}
@@ -105,13 +109,17 @@ main:focus{outline:0}
 .blocks>.terco{grid-column:span 2}
 .blocks>.dois-tercos{grid-column:span 4}
 .blocks>.media:not(.natural){align-self:stretch;width:100%;min-width:0}
-.blocks>.text{grid-column:3/-1;max-width:44em;padding:var(--block) 0;text-wrap:pretty}
+.blocks>.text{grid-column:4/-1;max-width:44em;padding:var(--block) 0;text-wrap:pretty}
 .blocks>.text:first-child{padding-top:0}
-.credits{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--pad) var(--gap);padding-top:var(--block)}
-.credits h2{color:var(--grey)}
+.credits{display:grid;gap:var(--gap);padding-top:var(--block)}
+.credits>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap)}
+.credits dt{grid-column:4}
+.credits dd{grid-column:5/-1}
 .pager{margin:var(--block) calc(-1*var(--pad)) 0;border-top:var(--line)}
-.pager .btn{margin:0 -4px;white-space:normal}
+.pager .btn{gap:6px;margin:0 -4px;white-space:normal}
 .pager .btn:last-child{text-align:right}
+.arrow{flex:none;width:12px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.prev .arrow{rotate:180deg}
 .message{padding:calc(var(--bar) + var(--pad)) var(--pad)}
 
 /* Cursor do Framer: bolinha que inverte as cores, menor ao clicar */
@@ -127,14 +135,15 @@ main:focus{outline:0}
 @media (min-width:1800px){.cards{--cols:4}}
 @media (max-width:999px){
   .cards{--cols:2}
-  .blocks>.text{grid-column:2/-1}
-  .credits{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
   :root{--block:24px;--big:20px}
   .cards{--cols:1}
   .blocks>.media,.blocks>.text{grid-column:1/-1}
-  .credits{grid-template-columns:minmax(0,1fr)}
+  .case header{grid-template-columns:minmax(0,1fr)}
+  .intro{margin-top:var(--pad)}
+  .credits dt{grid-column:1/3}
+  .credits dd{grid-column:3/-1}
 }
 /* No toque, barras um pouco mais altas para acertar com o dedo */
 @media (pointer:coarse){:root{--bar:36px}}

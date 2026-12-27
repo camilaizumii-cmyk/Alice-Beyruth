@@ -31,6 +31,8 @@ collections:
         options: [Agência, Fotografia, Outros]
       - {name: capa, label: Capa na galeria, widget: file, required: false, choose_url: true}
       - {name: cor, label: Cor (aparece onde não há mídia), widget: color, required: false}
+      - {name: texto, label: Texto do case (ao lado do título), widget: text, required: false}
+      - {name: reconhecimentos, label: Reconhecimentos (em cinza, abaixo do texto), widget: text, required: false}
       - name: blocos
         label: Blocos do case
         label_singular: Bloco
@@ -71,7 +73,7 @@ collections:
           - {name: som, label: Vídeo com som e botões, widget: boolean, required: false, default: false}
           - {name: descricao, label: Descrição da imagem, widget: string, required: false}
         - name: texto
-          label: Texto
+          label: Texto entre as mídias
           widget: object
           summary: '{{fields.texto}}'
           fields:
