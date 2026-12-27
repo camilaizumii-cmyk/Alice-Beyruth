@@ -111,14 +111,12 @@ function home() {
     <div class="cards">${data.projects.map(card).join('')}</div>
   </section>
   <section class="about" id="sobre" aria-label="Sobre">
-    <div class="about-text">
-      <p class="pre">${esc(sobre.texto)}</p>
-      <footer class="contacts"><ul>
-        ${button(site.email, `href="mailto:${esc(site.email)}"`)}
-        ${list(sobre.links).filter(l => safeUrl(l.url)).map(l => button(text(l.nome), `href="${safeUrl(l.url)}" target="_blank" rel="noopener"`)).join('')}
-      </ul></footer>
-    </div>
+    <p class="pre">${esc(sobre.texto)}</p>
     <div class="media portrait" style="${surface(retrato, color(text(sobre.retrato_cor)))}">${inside(retrato, `Retrato de ${site.nome}`)}</div>
+    <footer class="contacts"><ul>
+      ${button(site.email, `href="mailto:${esc(site.email)}"`)}
+      ${list(sobre.links).filter(l => safeUrl(l.url)).map(l => button(text(l.nome), `href="${safeUrl(l.url)}" target="_blank" rel="noopener"`)).join('')}
+    </ul></footer>
   </section>`;
 }
 
