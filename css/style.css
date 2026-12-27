@@ -58,12 +58,15 @@ main:focus{outline:0}
 /* Galeria: uma linha só entre as células, sem dobrar nas bordas da tela */
 .gallery{scroll-margin-top:calc(var(--bar) - 1px)}
 .filters{position:sticky;top:calc(var(--bar) - 1px);z-index:5;justify-content:flex-end;border-block:var(--line)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;overflow:clip}
-.card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:var(--block);padding:var(--pad);box-shadow:1px 0 0 var(--black),0 1px 0 var(--black)}
+.cards{--cols:3;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1px;overflow:clip;container-type:inline-size}
+/* A capa ocupa 90% da área útil do card e fica à mesma distância das quatro bordas (--band).
+   Os textos ficam no meio das faixas de cima e de baixo. */
+.card{--inner:calc((100cqw - (var(--cols) - 1)*1px)/var(--cols) - 2*var(--pad));--band:calc(var(--pad) + .05*var(--inner));display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:0 var(--pad);box-shadow:1px 0 0 var(--black),0 1px 0 var(--black)}
+.card .meta{min-height:var(--band);padding:var(--gap) 0;align-items:center}
 .meta{display:flex;justify-content:space-between;align-items:start;gap:var(--pad)}
 .meta>:last-child{text-align:right}
 .meta>*{min-width:0;overflow-wrap:break-word}
-.card .media{aspect-ratio:1}
+.card .media{width:90%;margin:0 auto;aspect-ratio:1}
 /* Mesma regra dos botões: o que é cinza fica preto ao passar o mouse.
    Junto, título, capa e rodapé dão um pop leve, um logo depois do outro. */
 .card .meta>*,.card .media{transition:color var(--fast),scale var(--pop) var(--wait,0s)}
@@ -119,15 +122,15 @@ main:focus{outline:0}
 ::view-transition-group(hero){animation-duration:.5s;animation-timing-function:var(--ease)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 
-@media (min-width:1800px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1800px){.cards{--cols:4}}
 @media (max-width:999px){
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{--cols:2}
   .blocks>.text{grid-column:2/-1}
   .credits{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
   :root{--pad:16px;--block:24px;--big:20px}
-  .cards{grid-template-columns:minmax(0,1fr)}
+  .cards{--cols:1}
   .blocks>.media,.blocks>.text{grid-column:1/-1}
   .credits{grid-template-columns:minmax(0,1fr)}
 }
