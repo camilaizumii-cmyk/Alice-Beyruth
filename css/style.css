@@ -56,10 +56,10 @@ main:focus{outline:0}
 .physics .piece:active{cursor:grabbing}
 
 /* Galeria: uma linha só entre as células, sem dobrar nas bordas da tela.
-   As linhas são dos cards: onde não há card, não há linha. */
+   A última linha fecha a galeria de ponta a ponta. */
 .gallery{scroll-margin-top:calc(var(--bar) - 1px)}
 .filters{position:sticky;top:calc(var(--bar) - 1px);z-index:5;justify-content:flex-end;border-block:var(--line)}
-.cards{--cols:3;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1px;padding-bottom:1px;overflow:clip;container-type:inline-size}
+.cards{--cols:3;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1px;border-bottom:var(--line);overflow:clip;container-type:inline-size}
 /* A capa ocupa 81% da largura do card e fica à mesma distância das quatro bordas (--band).
    Os textos ficam no meio das faixas de cima e de baixo. */
 .card{--card:calc((100cqw - (var(--cols) - 1)*1px)/var(--cols));--band:calc(.095*var(--card));display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:0 var(--pad);box-shadow:1px 0 0 var(--black),0 1px 0 var(--black)}
@@ -88,10 +88,11 @@ main:focus{outline:0}
 .media.natural img,.media.natural video{position:static;display:block;height:auto}
 .media iframe.loop{pointer-events:none}
 
-/* Sobre: texto na largura toda, foto no meio e links centralizados embaixo */
-.about{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:var(--pad);min-height:calc(100svh - var(--bar) + 1px);padding:var(--pad);scroll-margin-top:calc(var(--bar) - 1px)}
+/* Sobre: texto na largura toda, foto no meio e links centralizados embaixo.
+   Ocupa a tela inteira abaixo do menu: no fim da rolagem, os 64px que o separam da galeria ficam escondidos. */
+.about{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:var(--pad);min-height:calc(100lvh - var(--bar));margin-top:64px;padding:var(--pad);scroll-margin-top:var(--bar)}
 .about>p{width:100%;font-size:var(--big);line-height:1.2;letter-spacing:var(--tight);text-wrap:pretty}
-.portrait{width:190px;aspect-ratio:190/245}
+.portrait{width:209px;aspect-ratio:190/245}
 .contacts ul{flex-wrap:wrap;justify-content:center}
 
 /* Case */
