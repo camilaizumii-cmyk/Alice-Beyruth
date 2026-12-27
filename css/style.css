@@ -3,9 +3,9 @@
   --text:11px;--big:24px;--tight:-.04em;
   /* Cor: preto é o principal ou selecionado, cinza (preto a 35%) é o secundário */
   --black:#000;--grey:#a6a6a6;--off-white:#f2f2f2;--white:#fff;
-  /* Espaço: 8 entre itens, 24 de margem, 40 entre blocos */
-  --gap:8px;--pad:24px;--block:40px;
-  --bar:24px;--line:1px solid var(--black);
+  /* Espaço: 8 entre itens, 16 de margem, 40 entre blocos */
+  --gap:8px;--pad:16px;--block:40px;
+  --bar:28px;--line:1px solid var(--black);
   /* Movimento: rápido para hover, lento para transições, pop com um leve repique */
   --ease:cubic-bezier(.65,0,.15,1);--fast:.2s var(--ease);--slow:.5s var(--ease);--pop:.45s cubic-bezier(.3,1.7,.5,1);
 }
@@ -59,14 +59,14 @@ main:focus{outline:0}
 .gallery{scroll-margin-top:calc(var(--bar) - 1px)}
 .filters{position:sticky;top:calc(var(--bar) - 1px);z-index:5;justify-content:flex-end;border-block:var(--line)}
 .cards{--cols:3;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1px;overflow:clip;container-type:inline-size}
-/* A capa ocupa 90% da área útil do card e fica à mesma distância das quatro bordas (--band).
+/* A capa ocupa 81% da largura do card e fica à mesma distância das quatro bordas (--band).
    Os textos ficam no meio das faixas de cima e de baixo. */
-.card{--inner:calc((100cqw - (var(--cols) - 1)*1px)/var(--cols) - 2*var(--pad));--band:calc(var(--pad) + .05*var(--inner));display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:0 var(--pad);box-shadow:1px 0 0 var(--black),0 1px 0 var(--black)}
+.card{--card:calc((100cqw - (var(--cols) - 1)*1px)/var(--cols));--band:calc(.095*var(--card));display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:0 var(--pad);box-shadow:1px 0 0 var(--black),0 1px 0 var(--black)}
 .card .meta{min-height:var(--band);padding:var(--gap) 0;align-items:center}
 .meta{display:flex;justify-content:space-between;align-items:start;gap:var(--pad)}
 .meta>:last-child{text-align:right}
 .meta>*{min-width:0;overflow-wrap:break-word}
-.card .media{width:90%;margin:0 auto;aspect-ratio:1}
+.card .media{width:calc(.81*var(--card));margin:0 auto;aspect-ratio:1}
 /* Mesma regra dos botões: o que é cinza fica preto ao passar o mouse.
    Junto, título, capa e rodapé dão um pop leve, um logo depois do outro. */
 .card .meta>*,.card .media{transition:color var(--fast),scale var(--pop) var(--wait,0s)}
@@ -129,13 +129,13 @@ main:focus{outline:0}
   .credits{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  :root{--pad:16px;--block:24px;--big:20px}
+  :root{--block:24px;--big:20px}
   .cards{--cols:1}
   .blocks>.media,.blocks>.text{grid-column:1/-1}
   .credits{grid-template-columns:minmax(0,1fr)}
 }
 /* No toque, barras um pouco mais altas para acertar com o dedo */
-@media (pointer:coarse){:root{--bar:32px}}
+@media (pointer:coarse){:root{--bar:36px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important}
 }
