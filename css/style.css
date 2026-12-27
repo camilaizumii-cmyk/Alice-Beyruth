@@ -6,8 +6,8 @@
   /* Espaço: 8 entre itens, 24 de margem, 40 entre blocos */
   --gap:8px;--pad:24px;--block:40px;
   --bar:24px;--line:1px solid var(--black);
-  /* Movimento: rápido para hover, lento para transições */
-  --ease:cubic-bezier(.65,0,.15,1);--fast:.2s var(--ease);--slow:.5s var(--ease);
+  /* Movimento: rápido para hover, lento para transições, pop com um leve repique */
+  --ease:cubic-bezier(.65,0,.15,1);--fast:.2s var(--ease);--slow:.5s var(--ease);--pop:.45s cubic-bezier(.3,1.7,.5,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -64,9 +64,18 @@ main:focus{outline:0}
 .meta>:last-child{text-align:right}
 .meta>*{min-width:0;overflow-wrap:break-word}
 .card .media{aspect-ratio:1}
-/* Mesma regra dos botões: o que é cinza fica preto ao passar o mouse */
-.card .grey{transition:color var(--fast)}
+/* Mesma regra dos botões: o que é cinza fica preto ao passar o mouse.
+   Junto, título, capa e rodapé dão um pop leve, um logo depois do outro. */
+.card .meta>*,.card .media{transition:color var(--fast),scale var(--pop) var(--wait,0s)}
+.card .meta>*{transform-origin:left}
+.card .meta>:last-child{transform-origin:right}
+.card .media{--wait:.03s}
+.card .media~.meta{--wait:.06s}
 @media (hover:hover){.card:hover .grey{color:var(--black)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card:hover .media{scale:1.015}
+  .card:hover .meta>*{scale:1.05}
+}
 .card:focus-visible{outline-offset:-4px}
 
 /* Mídia: cor enquanto não há arquivo */
