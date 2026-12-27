@@ -89,8 +89,8 @@ main:focus{outline:0}
 .media iframe.loop{pointer-events:none}
 
 /* Sobre: texto na largura toda, foto no meio e links centralizados embaixo.
-   Ocupa a tela inteira abaixo do menu: no fim da rolagem, os 64px que o separam da galeria ficam escondidos. */
-.about{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:var(--pad);min-height:calc(100lvh - var(--bar));margin-top:64px;padding:var(--pad);scroll-margin-top:var(--bar)}
+   Ocupa a tela inteira abaixo do menu: a linha da galeria fica 24px acima do texto e, no fim da rolagem, some atrás do menu. */
+.about{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:var(--pad);min-height:calc(100lvh - var(--bar));margin-top:calc(24px - var(--pad));padding:var(--pad);scroll-margin-top:var(--bar)}
 .about>p{width:100%;font-size:var(--big);line-height:1.2;letter-spacing:var(--tight);text-wrap:pretty}
 .portrait{width:209px;aspect-ratio:190/245}
 .contacts ul{flex-wrap:wrap;justify-content:center}
