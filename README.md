@@ -1,5 +1,7 @@
 # Portfólio — Alice Beyruth
 
+**Site no ar: https://camilaizumii-cmyk.github.io/Alice-Beyruth/**
+
 Site estático, sem build: HTML, CSS e JavaScript puros. O conteúdo fica em arquivos JSON.
 
 | O que mudar | Onde |
