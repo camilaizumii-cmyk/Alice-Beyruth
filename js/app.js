@@ -64,12 +64,10 @@ const button = (label, attrs, tag = 'a') => `<li><${tag} class="btn" ${attrs}>${
 
 function renderHeader(project) {
   header.classList.toggle('case-bar', !!project);
-  // Cada letra é um <i> com a sua vez na animação; o leitor de tela recebe o texto inteiro.
-  const letters = value => `<span class="sr">${esc(value)}</span><span aria-hidden="true" style="display:flex">${[...value].map((c, i) => `<i style="--i:${i}">${esc(c)}</i>`).join('')}</span>`;
   const city = text(data.site.cidade);
   header.innerHTML = `<div class="id">
-      ${project ? '' : `<p class="place">${letters(`${city} `)}<i style="--i:${city.length + 1}"><time></time></i></p>`}
-      <a class="name" href="#/" data-section="topo">${letters(text(data.site.nome))}</a>
+      ${project ? '' : `<p class="place">${esc(city)} <time></time></p>`}
+      <a class="name" href="#/" data-section="topo">${esc(text(data.site.nome))}</a>
     </div>
     <nav aria-label="Menu"><ul>
       ${button('Galeria', 'href="#/" data-section="galeria"')}
@@ -88,7 +86,7 @@ const surface = (url, fill) => url ? '' : `background:${esc(fill)}`;
 
 function card(p, i) {
   return `<a class="card" href="#/projeto/${esc(p.slug)}" data-slug="${esc(p.slug)}" data-category="${esc(p.category)}">
-    <div class="meta"><h3><span>${esc(p.title)}</span></h3><p class="grey">${esc(p.client)}</p></div>
+    <div class="meta"><h3>${esc(p.title)}</h3><p class="grey">${esc(p.client)}</p></div>
     <div class="media" style="${surface(p.cover, p.color)}">${inside(p.cover, '', false, i < 3)}</div>
     <div class="meta grey"><p>${esc(p.year)}</p><p>${esc(p.category)}</p></div></a>`;
 }
@@ -101,7 +99,7 @@ function home() {
   const foto = text(site.foto), retrato = text(sobre.retrato);
   return `
   <section class="hero">
-    <h1>${word(first, .2, -.12)}${word(rest.join(' '), .55, .1)}</h1>
+    <h1>${word(first, .2, -.05)}${word(rest.join(' '), .55, 0)}</h1>
     <div class="piece photo media" data-x=".87" data-tilt="0" style="${surface(foto, color(text(site.foto_cor)))}">${inside(foto, `Foto de ${site.nome}`, false, true)}</div>
   </section>
   <section class="gallery" id="galeria" aria-label="Galeria">
@@ -140,9 +138,9 @@ function casePage(p) {
     <header><p>${[p.client, p.year].filter(Boolean).map(esc).join(' / ')}</p><h1>${esc(p.title)}</h1></header>
     <div class="blocks">${blocks}</div>
     ${p.credits.length ? `<div class="credits">${p.credits.map(c => `<div><h2>${esc(c.role)} /</h2><p class="pre">${esc(c.names)}</p></div>`).join('')}</div>` : ''}
-    ${n > 1 ? `<nav class="pager" aria-label="Projetos">
-      <a class="prev" href="#/projeto/${esc(prev.slug)}" aria-label="Anterior: ${esc(prev.title)}">&lt; ${esc(prev.title)}</a>
-      <a class="next" href="#/projeto/${esc(next.slug)}" aria-label="Próximo: ${esc(next.title)}">${esc(next.title)} &gt;</a></nav>` : ''}
+    ${n > 1 ? `<nav class="bar pager" aria-label="Projetos">
+      <a class="btn prev" href="#/projeto/${esc(prev.slug)}" aria-label="Anterior: ${esc(prev.title)}">&lt; ${esc(prev.title)}</a>
+      <a class="btn next" href="#/projeto/${esc(next.slug)}" aria-label="Próximo: ${esc(next.title)}">${esc(next.title)} &gt;</a></nav>` : ''}
   </article>`;
 }
 
