@@ -1,4 +1,4 @@
-import { gravity } from './hero.js?v=5';
+import { gravity } from './hero.js?v=6';
 import { playerHTML, startPlayers } from './player.js?v=4';
 
 const app = document.getElementById('app');

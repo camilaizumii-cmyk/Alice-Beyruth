@@ -13,7 +13,74 @@ export function gravity(stage) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { Engine, Bodies, Body, Composite, Constraint, Sleeping } = M;
   const pieces = [...stage.querySelectorAll('.piece')];
-  let engine, items = [], grip = null, width = 0, height = 0, top = 0, visible = false, frame = 0, last = 0, debt = 0;
+  let engine, walls = [], items = [], grip = null, width = 0, height = 0, top = 0, visible = false, frame = 0, last = 0, debt = 0;
+
+  // Chão, paredes e teto do tamanho atual do topo.
+  function fence() {
+    Composite.remove(engine.world, walls);
+    const T = 400, tall = height * 6;
+    const box = (kind, inset) => {
+      const wall = (x, y, w, h, category = kind.wall) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: .6, collisionFilter: { category } });
+      return [
+        wall(width / 2, height - inset + T / 2, width + T * 2, T),
+        wall(inset - T / 2, height - tall / 2, T, tall),
+        wall(width - inset + T / 2, height - tall / 2, T, tall),
+        wall(width / 2, top + inset - T / 2, width + T * 2, T, kind.ceiling)
+      ];
+    };
+    const dot = pieces.find(el => el.matches('.confetti'));
+    walls = [...box(PIECE, 0), ...(dot ? box(CONFETTI, dot.offsetWidth / 2 * (1 - SOLID)) : [])];
+    Composite.add(engine.world, walls);
+  }
+
+  // A tela mudou de tamanho: as peças ficam onde estão, só acompanham o chão, as paredes e a nova escala.
+  // Uma mudança grande é feita aos poucos, para as peças se empurrarem em vez de se atravessarem.
+  function resize() {
+    release();
+    const from = { width, height }, to = { width: stage.clientWidth, height: stage.clientHeight };
+    const sizes = items.map(i => ({ from: i.w, to: i.el.offsetWidth }));
+    const parts = Math.max(1, Math.ceil(Math.max(Math.abs(to.width - from.width), Math.abs(to.height - from.height)) / 12));
+    top = parseFloat(getComputedStyle(stage).paddingTop);
+    for (let n = 1; n <= parts; n++) {
+      const mix = (a, b) => a + (b - a) * n / parts, before = { width, height };
+      width = mix(from.width, to.width);
+      height = mix(from.height, to.height);
+      items.forEach((item, k) => {
+        const { body } = item, scale = mix(sizes[k].from, sizes[k].to) / item.w;
+        Body.scale(body, scale, scale);
+        Body.setPosition(body, { x: body.position.x * width / before.width, y: height - (before.height - body.position.y) * scale });
+        item.w *= scale;
+        item.h *= scale;
+        item.inset *= scale;
+        Sleeping.set(body, false);
+      });
+      fence();
+      step();
+    }
+    untangle();
+    items.forEach(item => { item.w = item.el.offsetWidth; item.h = item.el.offsetHeight; });
+    if (still) for (let i = 0; i < 600; i++) step();
+    paint();
+    wake();
+  }
+
+  // Quando a tela fica estreita demais para tudo caber lado a lado, quem ficou espremido sobe para cima dos outros e assenta.
+  function untangle() {
+    const lift = (body, line) => {
+      Body.translate(body, { x: 0, y: line - body.bounds.max.y - 1 });
+      Body.setVelocity(body, { x: 0, y: 0 });
+    };
+    const depth = (a, b) => M.Collision.collides(a, b)?.depth || 0;
+    const names = items.filter(i => !i.round).map(i => i.body), dots = items.filter(i => i.round);
+    names.forEach((body, k) => {
+      for (const other of names.slice(0, k)) if (depth(body, other) > 6) lift(body, other.bounds.min.y);
+    });
+    dots.forEach(({ body, w }, k) => {
+      if (!(body.collisionFilter.mask & PIECE.body)) return;
+      const stuck = names.some(n => depth(body, n) > w * .2) || dots.slice(0, k).some(d => depth(body, d.body) > w * .12);
+      if (stuck) lift(body, Math.min(...items.filter(i => i.body !== body && i.body.bounds.max.x > body.bounds.min.x && i.body.bounds.min.x < body.bounds.max.x).map(i => i.body.bounds.min.y), height));
+    });
+  }
 
   function build() {
     release();
@@ -22,19 +89,7 @@ export function gravity(stage) {
     height = stage.clientHeight;
     top = parseFloat(getComputedStyle(stage).paddingTop); // onde o menu acaba
     engine = Engine.create({ enableSleeping: true, positionIterations: 10, velocityIterations: 8 });
-    const T = 400, tall = height * 6;
-    const box = (kind, inset) => {
-      const wall = (x, y, w, h, category = kind.wall) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: .6, collisionFilter: { category } });
-      Composite.add(engine.world, [
-        wall(width / 2, height - inset + T / 2, width + T * 2, T),
-        wall(inset - T / 2, height - tall / 2, T, tall),
-        wall(width - inset + T / 2, height - tall / 2, T, tall),
-        wall(width / 2, top + inset - T / 2, width + T * 2, T, kind.ceiling)
-      ]);
-    };
-    const dot = pieces.find(el => el.matches('.confetti'));
-    box(PIECE, 0);
-    if (dot) box(CONFETTI, dot.offsetWidth / 2 * (1 - SOLID));
+    fence();
     // Cada peça nasce acima da tela, sobre o ponto dado em data-x (0 = esquerda, 1 = direita).
     // Os confetes começam logo acima da tela, junto com o nome, que passa por eles e cai reto no chão (ver limit).
     let above = 0, cloud = 0;
@@ -96,6 +151,9 @@ export function gravity(stage) {
       }
       // Arremesso muito forte não atravessa as paredes.
       if (body.speed > 60) Body.setSpeed(body, 60);
+      // Rede de segurança: nada fica preso fora da tela.
+      const { min, max } = body.bounds, x = Math.max(inset - min.x, 0) || Math.min(width - inset - max.x, 0), y = Math.min(height - inset - max.y, 0);
+      if (Math.abs(x) > 8 || y < -8) Body.translate(body, { x, y });
     }
   }
 
@@ -147,11 +205,9 @@ export function gravity(stage) {
     stage.addEventListener(type, e => { if (grip?.id === e.pointerId) release(); }));
 
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); }).observe(stage);
-  let timer;
   new ResizeObserver(() => {
     // Ao esconder a home (dentro de um case) a largura vira 0: não é uma mudança de tela.
     if (!stage.clientWidth || (stage.clientWidth === width && stage.clientHeight === height)) return;
-    clearTimeout(timer);
-    timer = setTimeout(build, width ? 200 : 0);
+    if (engine) resize(); else build();
   }).observe(stage);
 }
