@@ -64,8 +64,16 @@ async function setup(root) {
 
   if (id) {
     film.innerHTML = '<div></div>';
-    const poster = $('.cover');
-    poster.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/maxresdefault.jpg),url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+    // Nem todo vídeo tem a capa grande: quando falta, o YouTube manda uma imagem cinza de 120px.
+    const poster = (size, ...rest) => {
+      const image = new Image();
+      image.onload = image.onerror = () => {
+        if (image.naturalWidth > 120) $('.cover').style.backgroundImage = `url(${image.src})`;
+        else if (rest.length) poster(...rest);
+      };
+      image.src = `https://i.ytimg.com/vi/${id}/${size}.jpg`;
+    };
+    poster('maxresdefault', 'sddefault', 'hqdefault');
     const YT = await youtube();
     if (!root.isConnected) return;
     await new Promise(ready => {
