@@ -274,7 +274,7 @@
         {
           "tipo": "midia",
           "url": "assets/uploads/500t-janfev26/02.webp",
-          "largura": "inteira",
+          "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
           "som": false,
