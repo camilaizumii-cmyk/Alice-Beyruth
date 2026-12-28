@@ -90,6 +90,9 @@ main:focus{outline:0}
 /* Mídia: cor enquanto não há arquivo */
 .media{position:relative;overflow:hidden}
 .media img,.media video,.media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+/* Dificulta baixar as mídias: o clique direito, o toque longo e o arrasto não acham a imagem (ver também js/app.js) */
+.media,.player{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.media img,.media video:not([controls]){pointer-events:none;-webkit-user-drag:none}
 .media.natural img,.media.natural video{position:static;display:block;height:auto}
 .media iframe.loop{pointer-events:none}
 

@@ -1,5 +1,5 @@
 import { gravity } from './hero.js?v=4';
-import { playerHTML, startPlayers } from './player.js?v=3';
+import { playerHTML, startPlayers } from './player.js?v=4';
 
 const app = document.getElementById('app');
 const header = document.getElementById('header');
@@ -33,7 +33,7 @@ function inside(url, alt, sound, eager) {
     const query = loop ? player.loop : player.base || '';
     return `<iframe${loop ? ' class="loop" tabindex="-1"' : ''} src="${esc(player.url + (query && `?${query}`))}" title="${esc(alt || 'Vídeo')}" loading="${lazy}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   }
-  if (isVideo(url)) return `<video src="${src(url)}" ${loop ? 'autoplay muted loop' : 'controls preload="metadata"'} playsinline aria-label="${esc(alt)}"></video>`;
+  if (isVideo(url)) return `<video src="${src(url)}" ${loop ? 'autoplay muted loop' : 'controls controlslist="nodownload" preload="metadata"'} disablepictureinpicture playsinline aria-label="${esc(alt)}"></video>`;
   return `<img src="${src(url)}" alt="${esc(alt)}" loading="${lazy}" decoding="async">`;
 }
 
@@ -239,6 +239,10 @@ document.addEventListener('click', e => {
   const pick = e.target.closest('[data-filter]');
   if (pick) setFilter(pick.dataset.filter === filter ? '' : pick.dataset.filter);
 });
+// Sem menu de "salvar imagem" nem arrastar para a mesa. Print e código-fonte continuam possíveis.
+['contextmenu', 'dragstart'].forEach(type => document.addEventListener(type, e => {
+  if (e.target.closest?.('.media,.player,.piece')) e.preventDefault();
+}));
 addEventListener('keydown', e => {
   if (!current || document.fullscreenElement || e.altKey || e.metaKey || e.ctrlKey || e.target.matches('video,input,textarea')) return;
   const sel = { ArrowLeft: '.prev', ArrowRight: '.next' }[e.key];

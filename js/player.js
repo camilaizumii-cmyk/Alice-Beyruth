@@ -102,7 +102,7 @@ async function setup(root) {
       };
     });
   } else {
-    film.innerHTML = '<video playsinline preload="metadata"></video>';
+    film.innerHTML = '<video disablepictureinpicture playsinline preload="metadata"></video>';
     const video = film.firstElementChild;
     video.src = `${file}#t=0.1`;
     video.onplay = () => state(true);
