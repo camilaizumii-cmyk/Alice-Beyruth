@@ -32,7 +32,7 @@ collections:
       - {name: capa, label: Capa na galeria, widget: file, required: false, choose_url: true}
       - {name: cor, label: Cor (aparece onde não há mídia), widget: color, required: false}
       - {name: texto, label: Texto do case (ao lado do título), widget: text, required: false}
-      - {name: reconhecimentos, label: Reconhecimentos (em cinza, abaixo do texto), widget: text, required: false}
+      - {name: reconhecimentos, label: 'Reconhecimentos (em cinza, abaixo do texto)', widget: text, required: false}
       - name: blocos
         label: Blocos do case
         label_singular: Bloco
