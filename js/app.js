@@ -1,4 +1,5 @@
-import { gravity } from './hero.js?v=3';
+import { gravity } from './hero.js?v=4';
+import { playerHTML, startPlayers } from './player.js?v=1';
 
 const app = document.getElementById('app');
 const header = document.getElementById('header');
@@ -18,7 +19,7 @@ const list = v => Array.isArray(v) ? v.filter(Boolean) : [];
 // Link do YouTube / Vimeo -> endereço do player
 function embed(url) {
   const yt = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
-  if (yt) return { url: `https://www.youtube-nocookie.com/embed/${yt[1]}`, loop: `autoplay=1&mute=1&loop=1&playlist=${yt[1]}&controls=0&playsinline=1` };
+  if (yt) return { youtube: yt[1], url: `https://www.youtube-nocookie.com/embed/${yt[1]}`, loop: `autoplay=1&mute=1&loop=1&playlist=${yt[1]}&controls=0&playsinline=1` };
   const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/(\w+))?/);
   const hash = vm && (vm[2] || url.match(/[?&]h=(\w+)/)?.[1]);
   return vm && { url: `https://player.vimeo.com/video/${vm[1]}`, loop: `${hash ? `h=${hash}&` : ''}autoplay=1&muted=1&loop=1&controls=0&dnt=1`, base: hash ? `h=${hash}` : '' };
@@ -136,9 +137,13 @@ function casePage(p) {
     const url = text(b.url), alt = text(b.descricao) || p.title, i = slot++;
     const natural = b.proporcao === 'auto' && url && !embed(url);
     const [w, h] = text(b.proporcao).split(':').map(Number);
+    const size = SIZES.includes(b.largura) ? b.largura : '';
+    const youtube = url && embed(url)?.youtube;
+    if (b.som === true && url && (youtube || (!embed(url) && isVideo(url))))
+      return `<div class="film-block ${size}">${playerHTML(youtube ? `data-youtube="${youtube}"` : `data-file="${src(url)}"`, `${w || 16}/${h || 9}`, esc(alt))}</div>`;
     const fill = text(b.cor) ? color(text(b.cor)) : tone(p.color, i);
     const style = `${natural ? '' : `aspect-ratio:${w || 16}/${h || 9};`}${surface(url, fill)}`;
-    return `<div class="media ${SIZES.includes(b.largura) ? b.largura : ''}${natural ? ' natural' : ''}" style="${style}">${inside(url, alt, b.som === true, i === 0)}</div>`;
+    return `<div class="media ${size}${natural ? ' natural' : ''}" style="${style}">${inside(url, alt, b.som === true, i === 0)}</div>`;
   }).join('');
   const all = data.projects, at = all.indexOf(p), n = all.length;
   const prev = all[(at - 1 + n) % n], next = all[(at + 1) % n];
@@ -206,6 +211,7 @@ function route() {
     if (project) {
       caseView = app.appendChild(document.createElement('div'));
       caseView.innerHTML = casePage(project);
+      startPlayers(caseView);
       name(caseView.querySelector('.media'));
       scrollTo({ top: 0, behavior: 'instant' });
     } else {
@@ -234,7 +240,7 @@ document.addEventListener('click', e => {
   if (pick) setFilter(pick.dataset.filter === filter ? '' : pick.dataset.filter);
 });
 addEventListener('keydown', e => {
-  if (!current || e.altKey || e.metaKey || e.ctrlKey || e.target.matches('video,input,textarea')) return;
+  if (!current || document.fullscreenElement || e.altKey || e.metaKey || e.ctrlKey || e.target.matches('video,input,textarea')) return;
   const sel = { ArrowLeft: '.prev', ArrowRight: '.next' }[e.key];
   if (sel) app.querySelector(sel)?.click();
   if (e.key === 'Escape') location.hash = '#/';

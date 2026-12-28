@@ -12,6 +12,7 @@ Site estático, sem build: HTML, CSS e JavaScript puros. O conteúdo fica em arq
 | Visual | `css/style.css` |
 | Páginas e navegação | `js/app.js` |
 | Gravidade do topo | `js/hero.js` |
+| Player dos vídeos com som | `js/player.js` |
 
 ## Trocar uma cor por uma mídia
 

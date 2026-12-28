@@ -52,7 +52,7 @@ main:focus{outline:0}
 .piece.tail{padding-bottom:.2em}
 .piece.photo{width:clamp(108px,14.4vw,234px);aspect-ratio:191/219}
 /* Confete: metade da altura do nome (a linha do nome tem .74em) */
-.confetti{display:none;width:.37em;aspect-ratio:1;border-radius:50%;opacity:.8}
+.confetti{display:none;width:.37em;aspect-ratio:1;border-radius:50%;opacity:.65}
 .physics .confetti{display:block}
 .physics .piece{position:absolute;left:0;top:0;cursor:grab;touch-action:none;will-change:transform}
 .piece img,.piece video{pointer-events:none}
@@ -92,6 +92,34 @@ main:focus{outline:0}
 .media img,.media video,.media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .media.natural img,.media.natural video{position:static;display:block;height:auto}
 .media iframe.loop{pointer-events:none}
+
+/* Player dos vídeos com som: a barra tem a altura e os botões do menu, com a linha do tempo no meio */
+.stage{position:relative}
+.screen{aspect-ratio:var(--ratio);background:var(--black)}
+.film{position:absolute;inset:-100% 0;pointer-events:none}
+.film video{inset:33.333% 0;height:33.333%;object-fit:contain}
+.cover{position:absolute;inset:0;width:100%;display:grid;place-items:center;background:center/cover;outline-offset:-4px}
+.started .cover{background-image:none!important}
+.cover svg{width:56px;padding:18px;border-radius:50%;background:var(--off-white);stroke:var(--black);stroke-width:1.2;stroke-linejoin:round;transition:opacity var(--fast),scale var(--pop)}
+.playing .cover svg{opacity:0;scale:.8}
+@media (hover:hover){.cover:hover svg{scale:1.05}.playing .cover:hover svg{scale:.8}}
+.direct .film{pointer-events:auto}
+.direct .cover{display:none}
+.player .bar{padding:0;gap:var(--gap)}
+.player .toggle{margin-left:-4px;min-width:50px}
+.player .full{margin-left:-8px}
+.player .bar>:last-child{margin-right:-4px}
+.time{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--grey)}
+.seek{--at:0%;flex:1;min-width:0;height:calc(var(--bar) - 1px);appearance:none;-webkit-appearance:none;cursor:pointer;
+  background:linear-gradient(var(--black),var(--black)) left/var(--at) 1px no-repeat,linear-gradient(var(--grey),var(--grey)) left/100% 1px no-repeat}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:9px;border-radius:50%;background:var(--black)}
+.seek::-moz-range-thumb{width:9px;height:9px;border:0;border-radius:50%;background:var(--black)}
+.player:not(.ready) .bar{opacity:.5;pointer-events:none}
+.player:fullscreen{display:flex;flex-direction:column;background:var(--off-white)}
+.player:fullscreen .stage{flex:1;display:grid;place-items:center;background:var(--black);container-type:size}
+.player:fullscreen .screen{width:min(100cqw,100cqh*var(--ratio))}
+.player:fullscreen .bar{padding:0 var(--pad)}
+.has-dot .player:fullscreen,.has-dot .player:fullscreen *{cursor:auto!important}
 
 /* Sobre: texto na largura toda, foto no meio e links centralizados embaixo.
    Ocupa a tela inteira abaixo do menu: a linha da galeria fica 24px acima do texto e, no fim da rolagem, some atrás do menu. */
@@ -142,7 +170,7 @@ main:focus{outline:0}
 @media (max-width:640px){
   :root{--block:24px;--big:20px}
   .cards{--cols:1}
-  .blocks>.media,.blocks>.text{grid-column:1/-1}
+  .blocks>.media,.blocks>.film-block,.blocks>.text{grid-column:1/-1}
   .case header{grid-template-columns:minmax(0,1fr)}
   .intro{margin-top:var(--pad)}
 }

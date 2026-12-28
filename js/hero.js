@@ -3,6 +3,8 @@ const STEP = 1000 / 60;
 // Confetes podem se sobrepor em até 25% do diâmetro: o corpo de cada um é um círculo com 75% do tamanho.
 // Por isso eles têm paredes próprias, mais para dentro, e aparecem inteiros nas bordas da tela.
 const SOLID = .75;
+// Confete é leve: cai com menos da metade da gravidade, freado pelo ar e balançando um pouco para os lados.
+const LIGHT = .5, SWAY = .00006;
 const PIECE = { wall: 2, ceiling: 4 }, CONFETTI = { wall: 8, ceiling: 16 };
 
 export function gravity(stage) {
@@ -19,7 +21,7 @@ export function gravity(stage) {
     width = stage.clientWidth;
     height = stage.clientHeight;
     top = parseFloat(getComputedStyle(stage).paddingTop); // onde o menu acaba
-    engine = Engine.create({ enableSleeping: true, positionIterations: 14, velocityIterations: 8 });
+    engine = Engine.create({ enableSleeping: true, positionIterations: 10, velocityIterations: 8 });
     const T = 400, tall = height * 6;
     const box = (kind, inset) => {
       const wall = (x, y, w, h, category = kind.wall) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: .6, collisionFilter: { category } });
@@ -39,24 +41,40 @@ export function gravity(stage) {
     items = pieces.map(el => {
       const w = el.offsetWidth, h = el.offsetHeight;
       const round = el.matches('.confetti'), kind = round ? CONFETTI : PIECE;
-      above += h + (round ? 12 : 80);
+      above += round ? h * .6 : h + 80;
       const x = Math.max(w / 2 + 4, Math.min(width - w / 2 - 4, width * Number(el.dataset.x)));
-      const options = { restitution: .35, friction: .5, frictionAir: .012, density: .001, collisionFilter: { category: 1, mask: 1 | kind.wall } };
+      const options = { ...(round ? { restitution: .1, friction: .3, frictionAir: .02, density: .0003, sleepThreshold: 20 } : { restitution: .35, friction: .5, frictionAir: .012, density: .001 }), collisionFilter: { category: 1, mask: 1 | kind.wall } };
       const body = round ? Bodies.circle(x, -above, w / 2 * SOLID + .6, options) : Bodies.rectangle(x, -above, w, h, options);
       // Em tela estreita o nome cai reto, senão "Alice" pode parar de pé.
       Body.setAngle(body, width > 640 ? Number(el.dataset.tilt) || 0 : 0);
       Composite.add(engine.world, body);
-      return { el, body, w, h, ceiling: kind.ceiling, inset: round ? w / 2 * (1 - SOLID) : 0 };
+      return { el, body, w, h, round, phase: Math.random() * 6.28, x: body.position.x, y: body.position.y, angle: body.angle, ceiling: kind.ceiling, inset: round ? w / 2 * (1 - SOLID) : 0 };
     });
     // Com "reduzir movimento" ligado no aparelho, tudo já aparece assentado.
-    if (still) for (let i = 0; i < 900; i++) { Engine.update(engine, STEP); limit(); }
+    if (still) for (let i = 0; i < 1500; i++) step();
     paint();
     wake();
   }
 
-  function paint() {
-    for (const { el, body, w, h } of items)
-      el.style.transform = `translate(${body.position.x - w / 2}px,${body.position.y - h / 2}px) rotate(${body.angle}rad)`;
+  // A simulação anda em passos fixos e a tela não: desenha o ponto entre o passo anterior (x, y, angle) e o atual,
+  // para o movimento sair liso em qualquer monitor.
+  function paint(part = 1) {
+    const mix = (from, to) => from + (to - from) * part;
+    for (const { el, body, w, h, x, y, angle } of items)
+      el.style.transform = `translate(${mix(x, body.position.x) - w / 2}px,${mix(y, body.position.y) - h / 2}px) rotate(${mix(angle, body.angle)}rad)`;
+  }
+
+  function step() {
+    for (const item of items) {
+      const { body, round } = item;
+      Object.assign(item, { x: body.position.x, y: body.position.y, angle: body.angle });
+      if (!round || body.isSleeping) continue;
+      // Mexe na posição anterior (é dela que o Matter tira a velocidade): uma força manteria o confete sempre acordado.
+      body.positionPrev.y += engine.gravity.scale * (1 - LIGHT) * STEP * STEP;
+      if (body.velocity.y > 1.5) body.positionPrev.x -= SWAY * Math.sin(engine.timing.timestamp / 350 + item.phase) * STEP * STEP;
+    }
+    Engine.update(engine, STEP);
+    limit();
   }
 
   // As peças nascem acima da tela, então o teto só passa a valer para cada uma depois que ela entra.
@@ -78,8 +96,8 @@ export function gravity(stage) {
     frame = 0;
     debt = Math.min(debt + now - last, 100);
     last = now;
-    while (debt >= STEP) { Engine.update(engine, STEP); limit(); debt -= STEP; }
-    paint();
+    while (debt >= STEP) { step(); debt -= STEP; }
+    paint(debt / STEP);
     // Para de gastar bateria quando tudo assentou ou o topo saiu da tela.
     if (visible && (grip || items.some(i => !i.body.isSleeping))) frame = requestAnimationFrame(tick);
   }
