@@ -1,5 +1,5 @@
 import { gravity } from './hero.js?v=4';
-import { playerHTML, startPlayers } from './player.js?v=2';
+import { playerHTML, startPlayers } from './player.js?v=3';
 
 const app = document.getElementById('app');
 const header = document.getElementById('header');

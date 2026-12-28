@@ -68,7 +68,7 @@ async function setup(root) {
     const poster = (size, ...rest) => {
       const image = new Image();
       image.onload = image.onerror = () => {
-        if (image.naturalWidth > 120) $('.cover').style.backgroundImage = `url(${image.src})`;
+        if (image.naturalWidth > 120) $('.cover')?.style.setProperty('background-image', `url(${image.src})`);
         else if (rest.length) poster(...rest);
       };
       image.src = `https://i.ytimg.com/vi/${id}/${size}.jpg`;
