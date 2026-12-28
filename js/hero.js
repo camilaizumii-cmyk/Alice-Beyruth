@@ -5,7 +5,7 @@ const STEP = 1000 / 60;
 const SOLID = .75;
 // Confete é leve: cai com menos da metade da gravidade, freado pelo ar e balançando um pouco para os lados.
 const LIGHT = .5, SWAY = .00006;
-const PIECE = { wall: 2, ceiling: 4 }, CONFETTI = { wall: 8, ceiling: 16 };
+const PIECE = { body: 1, wall: 2, ceiling: 4 }, CONFETTI = { body: 32, wall: 8, ceiling: 16 };
 
 export function gravity(stage) {
   const M = window.Matter;
@@ -36,15 +36,16 @@ export function gravity(stage) {
     box(PIECE, 0);
     if (dot) box(CONFETTI, dot.offsetWidth / 2 * (1 - SOLID));
     // Cada peça nasce acima da tela, sobre o ponto dado em data-x (0 = esquerda, 1 = direita).
-    // Os confetes vêm depois, para o nome cair reto no chão.
-    let above = 0;
+    // Os confetes começam logo acima da tela, junto com o nome, que passa por eles e cai reto no chão (ver limit).
+    let above = 0, cloud = 0;
     items = pieces.map(el => {
       const w = el.offsetWidth, h = el.offsetHeight;
       const round = el.matches('.confetti'), kind = round ? CONFETTI : PIECE;
-      above += round ? h * .6 : h + 80;
+      if (round) cloud += h * .6; else above += h + 80;
+      const y = round ? -cloud : -above;
       const x = Math.max(w / 2 + 4, Math.min(width - w / 2 - 4, width * Number(el.dataset.x)));
-      const options = { ...(round ? { restitution: .1, friction: .3, frictionAir: .02, density: .0003, sleepThreshold: 20 } : { restitution: .35, friction: .5, frictionAir: .012, density: .001 }), collisionFilter: { category: 1, mask: 1 | kind.wall } };
-      const body = round ? Bodies.circle(x, -above, w / 2 * SOLID + .6, options) : Bodies.rectangle(x, -above, w, h, options);
+      const options = { ...(round ? { restitution: .1, friction: .3, frictionAir: .02, density: .0003, sleepThreshold: 20 } : { restitution: .35, friction: .5, frictionAir: .012, density: .001 }), collisionFilter: { category: kind.body, mask: kind.wall | CONFETTI.body | (round ? 0 : PIECE.body) } };
+      const body = round ? Bodies.circle(x, y, w / 2 * SOLID + .6, options) : Bodies.rectangle(x, y, w, h, options);
       // Em tela estreita o nome cai reto, senão "Alice" pode parar de pé.
       Body.setAngle(body, width > 640 ? Number(el.dataset.tilt) || 0 : 0);
       Composite.add(engine.world, body);
@@ -79,6 +80,12 @@ export function gravity(stage) {
 
   // As peças nascem acima da tela, então o teto só passa a valer para cada uma depois que ela entra.
   function limit() {
+    const names = items.filter(i => !i.round), landed = names.every(i => i.body.speed < .5 && i.body.bounds.min.y > top);
+    for (const { body, round } of items) {
+      // O confete só passa a bater no nome e na foto depois que eles passaram por ele.
+      if (round && !(body.collisionFilter.mask & PIECE.body) && (landed || names.every(i => i.body.bounds.min.y > body.bounds.max.y)))
+        body.collisionFilter.mask |= PIECE.body;
+    }
     for (const { body, ceiling, inset } of items) {
       const line = top + inset;
       if (!(body.collisionFilter.mask & ceiling)) { if (body.bounds.min.y > line) body.collisionFilter.mask |= ceiling; }
