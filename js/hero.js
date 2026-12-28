@@ -83,7 +83,6 @@ export function gravity(stage) {
   }
 
   function build() {
-    release();
     stage.classList.add('physics');
     width = stage.clientWidth;
     height = stage.clientHeight;
@@ -101,8 +100,8 @@ export function gravity(stage) {
       const x = Math.max(w / 2 + 4, Math.min(width - w / 2 - 4, width * Number(el.dataset.x)));
       const options = { ...(round ? { restitution: .1, friction: .3, frictionAir: .02, density: .0003, sleepThreshold: 20 } : { restitution: .35, friction: .5, frictionAir: .012, density: .001 }), collisionFilter: { category: kind.body, mask: kind.wall | CONFETTI.body | (round ? 0 : PIECE.body) } };
       const body = round ? Bodies.circle(x, y, w / 2 * SOLID + .6, options) : Bodies.rectangle(x, y, w, h, options);
-      // Em tela estreita o nome cai reto, senão "Alice" pode parar de pé.
-      Body.setAngle(body, width > 640 ? Number(el.dataset.tilt) || 0 : 0);
+      // Em celular e tablet o nome cai reto, senão "Alice" pode parar de pé.
+      Body.setAngle(body, width > 999 ? Number(el.dataset.tilt) || 0 : 0);
       Composite.add(engine.world, body);
       return { el, body, w, h, round, phase: Math.random() * 6.28, x: body.position.x, y: body.position.y, angle: body.angle, ceiling: kind.ceiling, inset: round ? w / 2 * (1 - SOLID) : 0 };
     });

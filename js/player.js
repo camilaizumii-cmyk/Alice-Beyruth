@@ -13,7 +13,7 @@ const youtube = () => api ||= new Promise((done, fail) => {
   document.head.append(script);
 });
 
-export const playerHTML = (attrs, ratio, label) => `<div class="player" ${attrs}>
+export const playerHTML = (size, attrs, ratio, label) => `<div class="player ${size}" ${attrs}>
     <div class="stage" style="--ratio:${ratio}"><div class="screen media"><div class="film"></div>
       <button class="cover" type="button" aria-label="Assistir: ${label}">${PLAY}</button></div></div>
     <div class="bar">

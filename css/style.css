@@ -15,7 +15,7 @@ html{background:var(--off-white);-webkit-text-size-adjust:100%;text-size-adjust:
 body{background:var(--off-white);color:var(--black);font:400 var(--text)/1.35 Arial,Helvetica,sans-serif;letter-spacing:-.01em;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3{font:inherit}
+h1,h3{font:inherit}
 ul{list-style:none}
 :focus-visible{outline:2px solid var(--black);outline-offset:2px}
 main:focus{outline:0}
@@ -55,7 +55,6 @@ main:focus{outline:0}
 .confetti{display:none;width:.37em;aspect-ratio:1;border-radius:50%;opacity:.65}
 .physics .confetti{display:block}
 .physics .piece{position:absolute;left:0;top:0;cursor:grab;touch-action:none;will-change:transform}
-.piece img,.piece video{pointer-events:none}
 .physics .piece:active{cursor:grabbing}
 
 /* Galeria: uma linha só entre as células, sem dobrar nas bordas da tela.
@@ -97,7 +96,6 @@ main:focus{outline:0}
 .media iframe.loop{pointer-events:none}
 
 /* Player dos vídeos com som: a barra tem a altura e os botões do menu, com a linha do tempo no meio */
-.stage{position:relative}
 .screen{aspect-ratio:var(--ratio);background:var(--black)}
 .film{position:absolute;inset:-100% 0;pointer-events:none}
 .film video{inset:33.333% 0;height:33.333%;object-fit:contain}
@@ -144,7 +142,7 @@ main:focus{outline:0}
 .blocks>.metade{grid-column:span 3}
 .blocks>.terco{grid-column:span 2}
 .blocks>.dois-tercos{grid-column:span 4}
-.blocks>.media:not(.natural){align-self:stretch;width:100%;min-width:0}
+.blocks>.media:not(.natural){align-self:stretch;width:100%}
 .blocks>.text{grid-column:4/-1;max-width:44em;padding:var(--block) 0;text-wrap:pretty}
 .blocks>.text:first-child{padding-top:0}
 .credits{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--gap) var(--pad);padding-top:var(--block)}
@@ -167,13 +165,11 @@ main:focus{outline:0}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 
 @media (min-width:1800px){.cards{--cols:4}}
-@media (max-width:999px){
-  .cards{--cols:2}
-}
+@media (max-width:999px){.cards{--cols:2}}
 @media (max-width:640px){
   :root{--block:24px;--big:20px}
   .cards{--cols:1}
-  .blocks>.media,.blocks>.film-block,.blocks>.text{grid-column:1/-1}
+  .blocks>.media,.blocks>.player,.blocks>.text{grid-column:1/-1}
   .case header{grid-template-columns:minmax(0,1fr)}
   .intro{margin-top:var(--pad)}
 }

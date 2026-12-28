@@ -1,5 +1,5 @@
-import { gravity } from './hero.js?v=6';
-import { playerHTML, startPlayers } from './player.js?v=4';
+import { gravity } from './hero.js?v=7';
+import { playerHTML, startPlayers } from './player.js?v=5';
 
 const app = document.getElementById('app');
 const header = document.getElementById('header');
@@ -66,9 +66,8 @@ const button = (label, attrs, tag = 'a') => `<li><${tag} class="btn" ${attrs}>${
 
 function renderHeader(project) {
   header.classList.toggle('case-bar', !!project);
-  const city = text(data.site.cidade);
   header.innerHTML = `<div class="id">
-      ${project ? '' : `<p class="place">${esc(city)} <time></time></p>`}
+      ${project ? '' : `<p class="place">${esc(text(data.site.cidade))} <time></time></p>`}
       <a class="name" href="#/" data-section="topo">${esc(text(data.site.nome))}</a>
     </div>
     <nav aria-label="Menu"><ul>
@@ -101,13 +100,13 @@ const confetti = () => Array.from({ length: CONFETTI.length * 3 }, (_, i) =>
 function home() {
   const { site, sobre } = data;
   const [first, ...rest] = site.nome.split(' ');
-  const word = (w, x, tilt) => w && `<span class="piece${/[gjpqyç]/.test(w) ? ' tail' : ''}" data-x="${x}" data-tilt="${tilt}">${esc(w)}</span> `;
+  const word = (w, x, tilt = 0) => w && `<span class="piece${/[gjpqyç]/.test(w) ? ' tail' : ''}" data-x="${x}" data-tilt="${tilt}">${esc(w)}</span> `;
   const categories = [...new Set(data.projects.map(p => p.category).filter(Boolean))];
   const foto = text(site.foto), retrato = text(sobre.retrato);
   return `
   <section class="hero">
-    <h1>${word(first, .2, -.05)}${word(rest.join(' '), .55, 0)}</h1>
-    <div class="piece photo media" data-x=".87" data-tilt="0" style="${surface(foto, color(text(site.foto_cor)))}">${inside(foto, `Foto de ${site.nome}`, false, true)}</div>
+    <h1>${word(first, .2, -.05)}${word(rest.join(' '), .55)}</h1>
+    <div class="piece photo media" data-x=".87" style="${surface(foto, color(text(site.foto_cor)))}">${inside(foto, `Foto de ${site.nome}`, false, true)}</div>
     ${confetti()}
   </section>
   <section class="gallery" id="galeria" aria-label="Galeria">
@@ -135,12 +134,11 @@ function casePage(p) {
   const blocks = p.blocks.map(b => {
     if (b.tipo === 'texto') return text(b.texto) && `<p class="text pre">${esc(text(b.texto))}</p>`;
     const url = text(b.url), alt = text(b.descricao) || p.title, i = slot++;
-    const natural = b.proporcao === 'auto' && url && !embed(url);
+    const player = url && embed(url), natural = b.proporcao === 'auto' && url && !player;
     const [w, h] = text(b.proporcao).split(':').map(Number);
     const size = SIZES.includes(b.largura) ? b.largura : '';
-    const youtube = url && embed(url)?.youtube;
-    if (b.som === true && url && (youtube || (!embed(url) && isVideo(url))))
-      return `<div class="film-block ${size}">${playerHTML(youtube ? `data-youtube="${youtube}"` : `data-file="${src(url)}"`, `${w || 16}/${h || 9}`, esc(alt))}</div>`;
+    if (b.som === true && (player ? player.youtube : isVideo(url)))
+      return playerHTML(size, player ? `data-youtube="${player.youtube}"` : `data-file="${src(url)}"`, `${w || 16}/${h || 9}`, esc(alt));
     const fill = text(b.cor) ? color(text(b.cor)) : tone(p.color, i);
     const style = `${natural ? '' : `aspect-ratio:${w || 16}/${h || 9};`}${surface(url, fill)}`;
     return `<div class="media ${size}${natural ? ' natural' : ''}" style="${style}">${inside(url, alt, b.som === true, i === 0)}</div>`;
