@@ -111,13 +111,13 @@
           "url": "assets/uploads/cine-bk/foto-4.webp",
           "largura": "terco",
           "proporcao": "16:9"
-        }
-          {
+        },
+        {
           "tipo": "midia",
           "url": "assets/uploads/cine-bk/foto-1.webp",
           "largura": "inteira",
           "proporcao": "16:9"
-        },
+        }
       ],
       "ficha": [
         {
