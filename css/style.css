@@ -63,21 +63,23 @@ main:focus{outline:0}
 .gallery{scroll-margin-top:calc(var(--bar) - 1px)}
 .filters{position:sticky;top:calc(var(--bar) - 1px);z-index:5;justify-content:flex-end;border-block:var(--line)}
 .cards{--cols:3;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:1px;border-bottom:var(--line);overflow:clip;container-type:inline-size}
-/* A capa ocupa 81% da largura do card e fica à mesma distância das quatro bordas (--band).
-   Os textos ficam no meio das faixas de cima e de baixo. */
-.card{--card:calc((100cqw - (var(--cols) - 1)*1px)/var(--cols));--band:calc(.095*var(--card));display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:0 var(--pad);box-shadow:1px 0 0 var(--black),0 1px 0 var(--black)}
-.card .meta{min-height:var(--band);padding:var(--gap) 0;align-items:center}
+/* O quadrado da capa ocupa 64,8% da largura do card e fica à mesma distância das quatro bordas (--band).
+   Os textos ficam junto às bordas, com a mesma margem em cima, embaixo e dos lados. */
+.card{--card:calc((100cqw - (var(--cols) - 1)*1px)/var(--cols));--band:calc(.176*var(--card));display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:0 var(--pad);box-shadow:1px 0 0 var(--black),0 1px 0 var(--black)}
+.card .meta{min-height:var(--band);padding:var(--pad) 0}
 .meta{display:flex;justify-content:space-between;align-items:start;gap:var(--pad)}
 .meta>:last-child{text-align:right}
 .meta>*{min-width:0;overflow-wrap:break-word}
-.card .media{width:calc(.81*var(--card));margin:0 auto;aspect-ratio:1}
+.card .media{width:calc(.648*var(--card));margin:0 auto;aspect-ratio:1}
+/* A imagem aparece inteira, de lado a lado do quadrado; o que sobra em cima e embaixo fica vazio. */
+.card .media :is(img,video){object-fit:contain}
 /* Mesma regra dos botões: o que é cinza fica preto ao passar o mouse.
    Junto, título, capa e rodapé dão um pop leve, um logo depois do outro. */
 .card .meta>*,.card .media{transition:color var(--fast),scale var(--pop) var(--wait,0s)}
 .card .meta>*{transform-origin:left}
 .card .meta>:last-child{transform-origin:right}
 .card .media{--wait:.03s}
-.card .media~.meta{--wait:.06s}
+.card .media~.meta{--wait:.06s;align-items:end}
 @media (hover:hover){.card:hover .grey{color:var(--black)}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .card:hover .media{scale:1.015}
