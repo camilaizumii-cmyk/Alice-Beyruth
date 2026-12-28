@@ -4,7 +4,7 @@
     "cidade": "São Paulo",
     "email": "alice.beyruth@gmail.com",
     "descricao": "Assistente de arte na AlmapBBDO",
-    "foto": "",
+    "foto": "assets/uploads/inicio/foto.webp",
     "foto_cor": "#e65710"
   },
   "sobre": {

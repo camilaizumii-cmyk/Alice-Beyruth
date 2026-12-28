@@ -1,4 +1,4 @@
-import { gravity } from './hero.js?v=2';
+import { gravity } from './hero.js?v=3';
 
 const app = document.getElementById('app');
 const header = document.getElementById('header');
@@ -92,6 +92,11 @@ function card(p, i) {
     <div class="meta grey"><p>${esc(p.year)}</p><p>${esc(p.category)}</p></div></a>`;
 }
 
+// Confetes do topo: cada cor aparece três vezes, espalhada pela largura da tela.
+const CONFETTI = ['#71db99', '#fd4a4a', '#ff23be', '#ffc12d', '#5bbec5', '#94e1f8', '#fe6623', '#fbf96c'];
+const confetti = () => Array.from({ length: CONFETTI.length * 3 }, (_, i) =>
+  `<span class="piece confetti" data-x="${((i * .382 + (i >> 3) * .21 + Math.random() * .1) % 1).toFixed(3)}" style="background:${CONFETTI[i % CONFETTI.length]}" aria-hidden="true"></span>`).join('');
+
 function home() {
   const { site, sobre } = data;
   const [first, ...rest] = site.nome.split(' ');
@@ -102,6 +107,7 @@ function home() {
   <section class="hero">
     <h1>${word(first, .2, -.05)}${word(rest.join(' '), .55, 0)}</h1>
     <div class="piece photo media" data-x=".87" data-tilt="0" style="${surface(foto, color(text(site.foto_cor)))}">${inside(foto, `Foto de ${site.nome}`, false, true)}</div>
+    ${confetti()}
   </section>
   <section class="gallery" id="galeria" aria-label="Galeria">
     <div class="bar filters" role="group" aria-label="Filtrar projetos"><ul>

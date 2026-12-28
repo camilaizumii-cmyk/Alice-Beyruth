@@ -1,10 +1,14 @@
-// Topo com gravidade: as peças caem, empilham e podem ser arrastadas. Usa o Matter.js (js/vendor).
+// Topo com gravidade: as peças e os confetes caem, empilham e podem ser arrastados. Usa o Matter.js (js/vendor).
 const STEP = 1000 / 60;
-const PIECE = 1, CEILING = 2;
+// Confetes podem se sobrepor em até 25% do diâmetro: o corpo de cada um é um círculo com 75% do tamanho.
+// Por isso eles têm paredes próprias, mais para dentro, e aparecem inteiros nas bordas da tela.
+const SOLID = .75;
+const PIECE = { wall: 2, ceiling: 4 }, CONFETTI = { wall: 8, ceiling: 16 };
 
 export function gravity(stage) {
   const M = window.Matter;
-  if (!M || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!M) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { Engine, Bodies, Body, Composite, Constraint, Sleeping } = M;
   const pieces = [...stage.querySelectorAll('.piece')];
   let engine, items = [], grip = null, width = 0, height = 0, top = 0, visible = false, frame = 0, last = 0, debt = 0;
@@ -15,26 +19,37 @@ export function gravity(stage) {
     width = stage.clientWidth;
     height = stage.clientHeight;
     top = parseFloat(getComputedStyle(stage).paddingTop); // onde o menu acaba
-    engine = Engine.create({ enableSleeping: true });
-    const wall = (x, y, w, h) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: .6 });
+    engine = Engine.create({ enableSleeping: true, positionIterations: 14, velocityIterations: 8 });
     const T = 400, tall = height * 6;
-    Composite.add(engine.world, [
-      wall(width / 2, height + T / 2, width + T * 2, T),
-      wall(-T / 2, height - tall / 2, T, tall),
-      wall(width + T / 2, height - tall / 2, T, tall),
-      Bodies.rectangle(width / 2, top - T / 2, width + T * 2, T, { isStatic: true, collisionFilter: { category: CEILING } })
-    ]);
+    const box = (kind, inset) => {
+      const wall = (x, y, w, h, category = kind.wall) => Bodies.rectangle(x, y, w, h, { isStatic: true, friction: .6, collisionFilter: { category } });
+      Composite.add(engine.world, [
+        wall(width / 2, height - inset + T / 2, width + T * 2, T),
+        wall(inset - T / 2, height - tall / 2, T, tall),
+        wall(width - inset + T / 2, height - tall / 2, T, tall),
+        wall(width / 2, top + inset - T / 2, width + T * 2, T, kind.ceiling)
+      ]);
+    };
+    const dot = pieces.find(el => el.matches('.confetti'));
+    box(PIECE, 0);
+    if (dot) box(CONFETTI, dot.offsetWidth / 2 * (1 - SOLID));
     // Cada peça nasce acima da tela, sobre o ponto dado em data-x (0 = esquerda, 1 = direita).
+    // Os confetes vêm depois, para o nome cair reto no chão.
     let above = 0;
     items = pieces.map(el => {
       const w = el.offsetWidth, h = el.offsetHeight;
-      above += h + 80;
+      const round = el.matches('.confetti'), kind = round ? CONFETTI : PIECE;
+      above += h + (round ? 12 : 80);
       const x = Math.max(w / 2 + 4, Math.min(width - w / 2 - 4, width * Number(el.dataset.x)));
-      const body = Bodies.rectangle(x, -above, w, h, { restitution: .35, friction: .5, frictionAir: .012, density: .001, collisionFilter: { category: PIECE, mask: ~CEILING } });
-      Body.setAngle(body, Number(el.dataset.tilt) || 0);
+      const options = { restitution: .35, friction: .5, frictionAir: .012, density: .001, collisionFilter: { category: 1, mask: 1 | kind.wall } };
+      const body = round ? Bodies.circle(x, -above, w / 2 * SOLID + .6, options) : Bodies.rectangle(x, -above, w, h, options);
+      // Em tela estreita o nome cai reto, senão "Alice" pode parar de pé.
+      Body.setAngle(body, width > 640 ? Number(el.dataset.tilt) || 0 : 0);
       Composite.add(engine.world, body);
-      return { el, body, w, h };
+      return { el, body, w, h, ceiling: kind.ceiling, inset: round ? w / 2 * (1 - SOLID) : 0 };
     });
+    // Com "reduzir movimento" ligado no aparelho, tudo já aparece assentado.
+    if (still) for (let i = 0; i < 900; i++) { Engine.update(engine, STEP); limit(); }
     paint();
     wake();
   }
@@ -46,11 +61,12 @@ export function gravity(stage) {
 
   // As peças nascem acima da tela, então o teto só passa a valer para cada uma depois que ela entra.
   function limit() {
-    for (const { body } of items) {
-      if (!(body.collisionFilter.mask & CEILING) && body.bounds.min.y > top) body.collisionFilter.mask = -1;
+    for (const { body, ceiling, inset } of items) {
+      const line = top + inset;
+      if (!(body.collisionFilter.mask & ceiling)) { if (body.bounds.min.y > line) body.collisionFilter.mask |= ceiling; }
       // Puxada com força contra o teto, a peça para na linha do menu em vez de entrar por baixo dele.
-      else if (body.collisionFilter.mask & CEILING && body.bounds.min.y < top) {
-        Body.translate(body, { x: 0, y: top - body.bounds.min.y });
+      else if (body.bounds.min.y < line) {
+        Body.translate(body, { x: 0, y: line - body.bounds.min.y });
         Body.setVelocity(body, { x: body.velocity.x, y: Math.max(0, body.velocity.y) });
       }
       // Arremesso muito forte não atravessa as paredes.
@@ -68,7 +84,7 @@ export function gravity(stage) {
     if (visible && (grip || items.some(i => !i.body.isSleeping))) frame = requestAnimationFrame(tick);
   }
   function wake() {
-    if (frame || !visible) return;
+    if (frame || !visible || still) return;
     last = performance.now();
     frame = requestAnimationFrame(tick);
   }
@@ -84,7 +100,7 @@ export function gravity(stage) {
   }
   stage.addEventListener('pointerdown', e => {
     const item = items.find(i => i.el === e.target.closest('.piece'));
-    if (!item || grip || e.button) return;
+    if (!item || grip || e.button || still) return;
     e.preventDefault();
     item.el.setPointerCapture(e.pointerId);
     items.forEach(i => Sleeping.set(i.body, false));

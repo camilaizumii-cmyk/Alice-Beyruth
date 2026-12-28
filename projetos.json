@@ -7,14 +7,50 @@
       "ano": "2025",
       "cliente": "Amazon",
       "categoria": "Agência",
-      "capa": "",
+      "capa": "assets/uploads/amazon-futfem/gif-3.mp4",
       "cor": "#71d998",
       "texto": "Em 1941, o futebol feminino foi proibido no Brasil. Na mesma época, uma música cuja letra falava sobre a garra dessas atletas nem chegou aos ouvidos do público.\n84 anos depois, criamos com a Amazon um time com 11 jogadoras brasileiras que, com toda manha e garra que têm dentro e fora do campo, regravaram a música com maestria, gravaram um filme e provaram, mais uma vez, que o futebol feminino tem lugar no campo.",
       "reconhecimentos": "",
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "https://www.youtube.com/watch?v=zXrmbckV3dw",
+          "largura": "inteira",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": true,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/amazon-futfem/gif-1.mp4",
+          "largura": "terco",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/amazon-futfem/gif-2.mp4",
+          "largura": "terco",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/amazon-futfem/gif-3.mp4",
+          "largura": "terco",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/amazon-futfem/foto-4.webp",
           "largura": "inteira",
           "proporcao": "16:9",
           "cor": "",
@@ -23,101 +59,20 @@
         },
         {
           "tipo": "midia",
-          "url": "",
-          "largura": "terco",
-          "proporcao": "16:9",
+          "url": "assets/uploads/amazon-futfem/img-5.webp",
+          "largura": "inteira",
+          "proporcao": "auto",
           "cor": "",
           "som": false,
           "descricao": ""
         },
         {
           "tipo": "midia",
-          "url": "",
-          "largura": "terco",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "terco",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "terco",
-          "proporcao": "1:1",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "dois-tercos",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
+          "url": "https://www.youtube.com/watch?v=TkJRRa_NXj0",
           "largura": "inteira",
           "proporcao": "16:9",
           "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "inteira",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
+          "som": true,
           "descricao": ""
         }
       ],
@@ -147,23 +102,23 @@
       "ano": "2025",
       "cliente": "Burger King",
       "categoria": "Agência",
-      "capa": "",
+      "capa": "assets/uploads/galeria/cine-bk.webp",
       "cor": "#e65710",
       "texto": "Você sabia que entrar no cinema com alimentos de fora é permitido?\nPois é, se não sabia... agora você sabe. O BK também sabe e decidiu te contar na campanha BK no Cinema ;)",
       "reconhecimentos": "1x Bronze no Effie Brasil 2025",
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "https://www.youtube.com/watch?v=-kcuyOXA4L0",
           "largura": "inteira",
           "proporcao": "16:9",
           "cor": "",
-          "som": false,
+          "som": true,
           "descricao": ""
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/cine-bk/foto-1.webp",
           "largura": "metade",
           "proporcao": "16:9",
           "cor": "",
@@ -172,7 +127,25 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/cine-bk/foto-2.webp",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/cine-bk/foto-3.webp",
+          "largura": "metade",
+          "proporcao": "16:9",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/cine-bk/foto-4.webp",
           "largura": "metade",
           "proporcao": "16:9",
           "cor": "",
@@ -206,36 +179,18 @@
       "ano": "2025",
       "cliente": "Burger King",
       "categoria": "Agência",
-      "capa": "",
+      "capa": "assets/uploads/galeria/bk-chicken.webp",
       "cor": "#f9c5e8",
       "texto": "Sabia que o BK não pode falar \"nuggets\"?\nPois é, mas veja bem, a gente pode :)\n\nPor mais que a burocracia exista, nada pode te impedir de pedir seu BK Chicken quando ele está em promoção hmmm... crocante... irresistível...",
       "reconhecimentos": "",
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "https://www.youtube.com/watch?v=y3zHAKEjme8",
           "largura": "inteira",
           "proporcao": "16:9",
           "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
+          "som": true,
           "descricao": ""
         }
       ],
@@ -265,36 +220,18 @@
       "ano": "2025",
       "cliente": "Amstel",
       "categoria": "Agência",
-      "capa": "",
+      "capa": "assets/uploads/galeria/amstel-bbb.webp",
       "cor": "#545454",
       "texto": "Em 2025, Amstel marcou presença em mais um ano de BBB e fez a pauta do dia ser mais divertida: pensar nas provas e ações de Amstel pro BBB25.\n\nA primeira prova do anjo da edição chegou botando a cerveja na mesa e mostrando que puro malte, água, lúpulo e um pouco de desespero dão uma boa prova. Até o Tadeu e o Chico Barney acharam, então alguma coisa fizemos certo.",
       "reconhecimentos": "",
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "https://www.youtube.com/watch?v=Sw54yzcUvOs",
           "largura": "inteira",
           "proporcao": "16:9",
           "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "16:9",
-          "cor": "",
-          "som": false,
+          "som": true,
           "descricao": ""
         }
       ],
@@ -320,14 +257,14 @@
       "ano": "JAN/FEV 26",
       "cliente": "Olympus Trip 35",
       "categoria": "Fotografia",
-      "capa": "",
+      "capa": "assets/uploads/galeria/500t-janfev26.webp",
       "cor": "#9e9e9e",
       "texto": "",
       "reconhecimentos": "",
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/500t-janfev26/01.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -336,7 +273,7 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/500t-janfev26/02.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -345,7 +282,7 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/500t-janfev26/03.webp",
           "largura": "inteira",
           "proporcao": "3:2",
           "cor": "",
@@ -354,27 +291,99 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/500t-janfev26/04.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/500t-janfev26/05.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/500t-janfev26/06.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/07.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/08.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/09.webp",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/10.webp",
+          "largura": "terco",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/11.webp",
+          "largura": "terco",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/12.webp",
+          "largura": "terco",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/13.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/14.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
@@ -389,14 +398,14 @@
       "ano": "DEZ 25/FEV 26",
       "cliente": "Kodak M35",
       "categoria": "Fotografia",
-      "capa": "",
+      "capa": "assets/uploads/galeria/doublex-dezfev25.webp",
       "cor": "#71d998",
       "texto": "",
       "reconhecimentos": "",
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/doublex-dezfev25/01.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -405,7 +414,7 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/doublex-dezfev25/02.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -414,7 +423,7 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/doublex-dezfev25/03.webp",
           "largura": "inteira",
           "proporcao": "3:2",
           "cor": "",
@@ -423,27 +432,63 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/doublex-dezfev25/04.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/doublex-dezfev25/05.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/doublex-dezfev25/06.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/doublex-dezfev25/07.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/doublex-dezfev25/08.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/doublex-dezfev25/09.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/doublex-dezfev25/10.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
@@ -458,14 +503,14 @@
       "ano": "OUT 25",
       "cliente": "Olympus Trip 35",
       "categoria": "Fotografia",
-      "capa": "",
+      "capa": "assets/uploads/galeria/kodakgold-out25.webp",
       "cor": "#e65710",
       "texto": "",
       "reconhecimentos": "",
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-out25/01.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -474,7 +519,7 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-out25/02.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -483,7 +528,7 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-out25/03.webp",
           "largura": "inteira",
           "proporcao": "3:2",
           "cor": "",
@@ -492,27 +537,54 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-out25/04.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-out25/05.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-out25/06.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/kodakgold-out25/07.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/kodakgold-out25/08.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/kodakgold-out25/09.webp",
+          "largura": "inteira",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
@@ -521,20 +593,20 @@
       "ficha": []
     },
     {
-      "titulo": "Double X",
-      "slug": "doublex-set25",
+      "titulo": "Kodak Gold / dupla exposição",
+      "slug": "kodakgold-jul26",
       "visivel": true,
-      "ano": "SET 25",
+      "ano": "JUL 26",
       "cliente": "Kodak M35",
       "categoria": "Fotografia",
-      "capa": "",
-      "cor": "#f9c5e8",
+      "capa": "assets/uploads/galeria/kodakgold-jul26.webp",
+      "cor": "#ffc12d",
       "texto": "",
       "reconhecimentos": "",
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-jul26/01.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -543,7 +615,7 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-jul26/02.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -552,7 +624,7 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-jul26/03.webp",
           "largura": "inteira",
           "proporcao": "3:2",
           "cor": "",
@@ -561,49 +633,34 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-jul26/04.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-jul26/05.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-jul26/06.webp",
           "largura": "terco",
-          "proporcao": "2:3",
+          "proporcao": "3:2",
           "cor": "",
           "som": false,
           "descricao": ""
-        }
-      ],
-      "ficha": []
-    },
-    {
-      "titulo": "250D",
-      "slug": "250d-maio25",
-      "visivel": true,
-      "ano": "MAIO 25",
-      "cliente": "Kodak M35",
-      "categoria": "Fotografia",
-      "capa": "",
-      "cor": "#545454",
-      "texto": "",
-      "reconhecimentos": "",
-      "blocos": [
+        },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-jul26/07.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -612,45 +669,9 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/kodakgold-jul26/08.webp",
           "largura": "metade",
           "proporcao": "3:2",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "inteira",
-          "proporcao": "3:2",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "terco",
-          "proporcao": "2:3",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "terco",
-          "proporcao": "2:3",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "terco",
-          "proporcao": "2:3",
           "cor": "",
           "som": false,
           "descricao": ""
@@ -665,14 +686,14 @@
       "ano": "",
       "cliente": "Olympus Trio 35 + Kodak M35",
       "categoria": "Fotografia",
-      "capa": "",
+      "capa": "assets/uploads/galeria/fotosboas-rolosruins.webp",
       "cor": "#9e9e9e",
       "texto": "",
       "reconhecimentos": "",
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/fotosboas-rolosruins/01.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -681,7 +702,7 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/fotosboas-rolosruins/02.webp",
           "largura": "metade",
           "proporcao": "3:2",
           "cor": "",
@@ -690,7 +711,7 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/fotosboas-rolosruins/03.webp",
           "largura": "inteira",
           "proporcao": "3:2",
           "cor": "",
@@ -699,8 +720,107 @@
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/fotosboas-rolosruins/04.webp",
           "largura": "terco",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/05.webp",
+          "largura": "terco",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/06.webp",
+          "largura": "terco",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/07.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/08.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/09.webp",
+          "largura": "inteira",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/10.webp",
+          "largura": "terco",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/11.webp",
+          "largura": "terco",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/12.webp",
+          "largura": "terco",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/13.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/14.webp",
+          "largura": "metade",
+          "proporcao": "3:2",
+          "cor": "",
+          "som": false,
+          "descricao": ""
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/fotosboas-rolosruins/15.webp",
+          "largura": "metade",
           "proporcao": "2:3",
           "cor": "",
           "som": false,
@@ -708,17 +828,8 @@
         },
         {
           "tipo": "midia",
-          "url": "",
-          "largura": "terco",
-          "proporcao": "2:3",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "terco",
+          "url": "assets/uploads/fotosboas-rolosruins/16.webp",
+          "largura": "metade",
           "proporcao": "2:3",
           "cor": "",
           "som": false,
@@ -734,7 +845,7 @@
       "ano": "25/26",
       "cliente": "Sketchbook",
       "categoria": "Outros",
-      "capa": "",
+      "capa": "assets/uploads/galeria/sketchbook-25-26.webp",
       "cor": "#71d998",
       "texto": "",
       "reconhecimentos": "",
@@ -778,48 +889,6 @@
       "categoria": "Outros",
       "capa": "",
       "cor": "#e65710",
-      "texto": "",
-      "reconhecimentos": "",
-      "blocos": [
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "inteira",
-          "proporcao": "3:2",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "4:5",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        },
-        {
-          "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "4:5",
-          "cor": "",
-          "som": false,
-          "descricao": ""
-        }
-      ],
-      "ficha": []
-    },
-    {
-      "titulo": "Carimbos",
-      "slug": "carimbos",
-      "visivel": true,
-      "ano": "24/25",
-      "cliente": "Linóleo",
-      "categoria": "Outros",
-      "capa": "",
-      "cor": "#f9c5e8",
       "texto": "",
       "reconhecimentos": "",
       "blocos": [

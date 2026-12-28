@@ -51,6 +51,9 @@ main:focus{outline:0}
 .piece{font-size:clamp(58px,9.9vw,171px);line-height:.74;letter-spacing:var(--tight);white-space:nowrap;user-select:none;-webkit-user-select:none}
 .piece.tail{padding-bottom:.2em}
 .piece.photo{width:clamp(108px,14.4vw,234px);aspect-ratio:191/219}
+/* Confete: metade da altura do nome (a linha do nome tem .74em) */
+.confetti{display:none;width:.37em;aspect-ratio:1;border-radius:50%;opacity:.8}
+.physics .confetti{display:block}
 .physics .piece{position:absolute;left:0;top:0;cursor:grab;touch-action:none;will-change:transform}
 .piece img,.piece video{pointer-events:none}
 .physics .piece:active{cursor:grabbing}
