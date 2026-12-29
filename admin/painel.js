@@ -29,7 +29,9 @@ let data = null;            // o que está sendo editado
 let base = null;            // o que está publicado (texto dos dois arquivos)
 let head = '';              // commit em que a edição começou
 let paths = new Map();      // arquivos que já existem no repositório: caminho -> tamanho
-const uploads = new Map();  // mídias novas: caminho -> { blob, url }
+const uploads = new Map();  // mídias novas: caminho -> { blob, url, keep, sha }. keep = enviada pela tela Mídias, vai mesmo sem uso
+const removed = new Set();  // mídias do repositório que saem na próxima publicação
+const chosen = new Set();   // mídias marcadas na tela Mídias
 let more = false, selected = -1, filter = '', undo = null, state = '', busy = false, toastTimer = 0, watch = 0;
 
 /* ---------- GitHub ---------- */
@@ -64,29 +66,39 @@ async function load() {
   next.projetos.projetos = list(next.projetos.projetos);
   for (const k of ['site', 'sobre']) next.site[k] ||= {};
   data = next; base = files; head = sha; state = ''; undo = null;
+  removed.clear(); chosen.clear();
+  for (const path of uploads.keys()) if (!paths.has(path)) uploads.delete(path);
   paths = sizes(tree);
 }
 
 const media = text => new Set(text.match(/assets\/uploads\/[^"\\]+/g) || []);
 const text = () => ({ projetos: json(data.projetos), site: json(data.site) });
 // Compara o conteúdo, não a formatação do arquivo
-const dirty = () => !!data && Object.entries(text()).some(([k, t]) => t !== json(JSON.parse(base[k])));
+const waiting = () => [...uploads].filter(([path, u]) => u.keep && !paths.has(path)).length;
+const dirty = () => !!data && (removed.size > 0 || waiting() > 0 || Object.entries(text()).some(([k, t]) => t !== json(JSON.parse(base[k]))));
 
 function changes() {
   const before = JSON.parse(base.projetos).projetos || [], after = data.projetos.projetos;
   const old = new Map(before.map(p => [p.slug, p])), now = new Set(after.map(p => p.slug));
+  // Só o endereço mudou: é o mesmo projeto
+  const renamed = new Map();
+  for (const p of after) if (!old.has(p.slug)) { const was = before.find(b => !now.has(b.slug) && b.titulo === p.titulo && ![...renamed.values()].includes(b)); if (was) renamed.set(p, was); }
+  const gone = new Set([...renamed.values()]);
   const name = p => p.titulo || 'Sem título', out = [];
   for (const p of after) {
-    const was = old.get(p.slug);
+    const was = old.get(p.slug) || renamed.get(p);
     if (!was) out.push(['Novo', name(p)]);
     else if (JSON.stringify(was) !== JSON.stringify(p)) out.push([p.visivel === false && was.visivel !== false ? 'Escondido' : 'Alterado', name(p)]);
   }
-  for (const p of before) if (!now.has(p.slug)) out.push(['Apagado', name(p)]);
+  for (const p of before) if (!now.has(p.slug) && !gone.has(p)) out.push(['Apagado', name(p)]);
   const order = (a, keep) => a.map(p => p.slug).filter(s => keep.has(s)).join();
   if (order(before, now) !== order(after, new Set(old.keys()))) out.push(['Alterado', 'Ordem da galeria']);
   if (json(JSON.parse(base.site)) !== json(data.site)) out.push(['Alterado', 'Sobre e contato']);
+  if (waiting()) out.push(['Enviar', count(waiting())]);
+  if (removed.size) out.push(['Apagar', count(removed.size)]);
   return out;
 }
+const count = n => `${n} ${n === 1 ? 'mídia' : 'mídias'}`;
 
 const base64 = blob => new Promise((ok, no) => {
   const r = new FileReader();
@@ -117,16 +129,17 @@ async function publish(force) {
     }
     const used = media(next.projetos + next.site), tree = [];
     for (const [k, path] of Object.entries(FILES)) if (next[k] !== remote[k]) tree.push({ path, mode: '100644', type: 'blob', content: next[k] });
-    const fresh = [...uploads].filter(([path]) => used.has(path) && !paths.has(path));
+    const fresh = [...uploads].filter(([path, u]) => (used.has(path) || u.keep) && !paths.has(path));
     let n = 0;
-    for (const [path, { blob }] of fresh) {
+    for (const [path, item] of fresh) {
       setState(`Enviando mídia ${++n} de ${fresh.length}…`);
-      const { sha } = await api('/git/blobs', { body: { content: await base64(blob), encoding: 'base64' } });
-      tree.push({ path, mode: '100644', type: 'blob', sha });
+      // Guarda o que já foi: se a publicação parar no meio, a próxima continua daqui
+      item.sha ||= (await api('/git/blobs', { body: { content: await base64(item.blob), encoding: 'base64' } })).sha;
+      tree.push({ path, mode: '100644', type: 'blob', sha: item.sha });
     }
-    // Mídia que saiu do site também sai do repositório (continua no histórico do GitHub)
     const current = sizes(await api(`/git/trees/${now}?recursive=1`));
-    for (const path of media(base.projetos + base.site)) if (!used.has(path) && current.has(path)) { tree.push({ path, mode: '100644', type: 'blob', sha: null }); current.delete(path); }
+    // Só sai do repositório o que foi apagado na tela Mídias (continua no histórico do GitHub)
+    for (const path of removed) if (!used.has(path) && current.has(path)) { tree.push({ path, mode: '100644', type: 'blob', sha: null }); current.delete(path); }
     setState('Publicando…');
     const made = await api('/git/trees', { body: { base_tree: now, tree } });
     const message = `Painel: ${summary.map(([what, name]) => `${what.toLowerCase()} ${name}`).join(', ') || 'atualiza o conteúdo'}`;
@@ -134,8 +147,10 @@ async function publish(force) {
     await api(`/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha } });
     fresh.forEach(([path, { blob }]) => current.set(path, blob.size));
     head = commit.sha; base = next; paths = current; undo = null;
+    removed.forEach(path => uploads.delete(path)); removed.clear(); chosen.clear();
     hideToast();
     busy = false;
+    if (view().name === 'midias') render();
     setState('Publicado. Chega ao site em 1 ou 2 minutos');
     waitLive(next);
   } catch (e) {
@@ -200,23 +215,52 @@ async function addFile(file, folder) {
   return path;
 }
 
+// folder pode ser um nome fixo ou uma função que escolhe a pasta de cada arquivo
 async function addFiles(files, folder) {
+  files = files.filter(f => !/^(\.|Thumbs\.db$|desktop\.ini$)/i.test(f.name));
   const done = [], errors = [];
   busy = true;
   for (const [i, f] of [...files].entries()) {
     setState(`Preparando ${i + 1} de ${files.length}…`);
-    try { done.push(await addFile(f, folder)); } catch (e) { errors.push(e.message); }
+    try { done.push(await addFile(f, typeof folder === 'function' ? folder(f) : folder)); } catch (e) { errors.push(e.message); }
   }
   busy = false; setState('');
-  if (errors.length) ask({ title: 'Algumas mídias ficaram de fora', body: errors.map(e => `<p>${esc(e)}</p>`).join(''), actions: [['close', 'Entendi', true]] });
+  if (errors.length) ask({ title: 'Algumas mídias ficaram de fora', body: errors.slice(0, 5).map(e => `<p>${esc(e)}</p>`).join('') + (errors.length > 5 ? `<p>E mais ${errors.length - 5}.</p>` : ''), actions: [['close', 'Entendi', true]] });
   return done;
 }
 
-function pick(use, { multiple = false, video = true } = {}) {
-  picker.accept = `image/*${video ? ',video/mp4,video/webm' : ''}`;
+function pick(use, { multiple = false, video = true, dir = false } = {}) {
+  picker.webkitdirectory = dir;
+  picker.accept = dir ? '' : `image/*${video ? ',video/mp4,video/webm' : ''}`;
   picker.multiple = multiple; picker.value = '';
   picker.onchange = () => picker.files.length && use([...picker.files]);
   picker.click();
+}
+
+// Arquivos soltos na página: entra nas pastas e guarda de onde cada um veio
+const origin = new WeakMap();
+async function dropped(transfer) {
+  const entries = [...transfer.items].map(i => i.webkitGetAsEntry?.()).filter(Boolean), out = [];
+  if (!entries.length) return [...transfer.files];
+  const walk = async (entry, dir) => {
+    if (entry.isFile) { const f = await new Promise((ok, no) => entry.file(ok, no)); origin.set(f, dir + f.name); return void out.push(f); }
+    const reader = entry.createReader();
+    // O navegador entrega a pasta em partes, até vir uma vazia
+    for (;;) {
+      const part = await new Promise((ok, no) => reader.readEntries(ok, no));
+      if (!part.length) break;
+      for (const e of part) await walk(e, `${dir}${entry.name}/`);
+    }
+  };
+  for (const e of entries) await walk(e, '');
+  return out;
+}
+const place = f => origin.get(f) || f.webkitRelativePath || f.name;
+const inOrder = files => files.sort((a, b) => place(a).localeCompare(place(b), 'pt-BR', { numeric: true }));
+async function addToLibrary(files, folder) {
+  const done = await addFiles(inOrder(files), f => [folder, ...place(f).split('/').slice(0, -1).map(d => slugify(d) || 'pasta')].filter(Boolean).join('/') || 'geral');
+  done.forEach(path => { uploads.get(path).keep = true; });
+  render();
 }
 
 const url = p => { const path = String(p).replace(/^\//, ''); return uploads.get(path)?.url || (isLink(path) ? path : `../${path}`); };
@@ -242,6 +286,8 @@ const view = () => {
   if (!data) return { name: 'login' };
   const i = location.hash.match(/^#\/projeto\/(\d+)$/)?.[1];
   if (i && data.projetos.projetos[i]) return { name: 'projeto', i: +i, p: data.projetos.projetos[i] };
+  const folder = location.hash.match(/^#\/midias\/(.+)$/)?.[1];
+  if (folder) return { name: 'midias', folder };
   return { name: { '#/sobre': 'sobre', '#/midias': 'midias' }[location.hash] || 'projetos' };
 };
 
@@ -302,7 +348,7 @@ function projectPage({ p, i }) {
         <div class="blocks" data-list="blocos" ${some ? '' : 'hidden'}>${list(p.blocos).map((b, k) => block(p, b, k)).join('')}</div>
         <div class="drop">
           <p>Arraste arquivos para cá ou escolha o que adicionar</p>
-          <div class="row"><button type="button" class="solid" data-act="add-files">Fotos ou vídeos</button>${btn('add-link', 'Link do YouTube')}${btn('add-text', 'Texto')}</div>
+          <div class="row"><button type="button" class="solid" data-act="add-files">Fotos ou vídeos</button>${btn('from-media', 'Das Mídias')}${btn('add-link', 'Link do YouTube')}${btn('add-text', 'Texto')}</div>
         </div>
       </section>
       <section class="panel"><h2>Ficha técnica</h2>
@@ -367,37 +413,88 @@ function usage() {
   const used = new Map(), add = (part, label, href) => media(JSON.stringify(part)).forEach(path => used.set(path, [...used.get(path) || [], { label, href }]));
   data.projetos.projetos.forEach((p, i) => add(p, p.titulo || 'Sem título', `#/projeto/${i}`));
   add(data.site, 'Sobre e contato', '#/sobre');
-  const before = media(base.projetos + base.site), files = [];
+  const files = [];
   let code = 0;
   for (const [path, size] of paths) {
     if (!path.startsWith('assets/uploads/')) code += size;
-    else files.push({ path, size, uses: used.get(path) || [], note: used.has(path) ? '' : before.has(path) ? 'Sai do site ao publicar' : 'Sem uso' });
+    else if (!removed.has(path)) files.push({ path, size, uses: used.get(path) || [] });
   }
-  for (const [path, { blob }] of uploads) if (used.has(path) && !paths.has(path)) files.push({ path, size: blob.size, uses: used.get(path), note: 'Ainda não publicada' });
+  for (const [path, { blob, keep }] of uploads) if ((used.has(path) || keep) && !paths.has(path)) files.push({ path, size: blob.size, uses: used.get(path) || [], fresh: true });
   files.sort((a, b) => b.size - a.size);
-  return { files, code, total: code + files.reduce((n, f) => n + (f.note === 'Sai do site ao publicar' ? 0 : f.size), 0) };
+  return { files, code, total: code + files.reduce((n, f) => n + f.size, 0) };
 }
 const number = (n, digits = 1) => n.toLocaleString('pt-BR', { maximumFractionDigits: digits });
 const weight = bytes => bytes < MB ? `${Math.max(1, Math.round(bytes / 1024))} KB` : bytes < LIMIT ? `${number(bytes / MB)} MB` : `${number(bytes / LIMIT, 2)} GB`;
 
-let kind = '';
-function mediaPage() {
+const folderOf = path => path.split('/').slice(2, -1).join('/') || 'geral';
+let kind = '', target = null;
+function mediaPage({ folder }) {
   const { files, code, total } = usage(), part = total / LIMIT * 100;
-  const videos = files.filter(f => isVideo(f.path)), photos = files.filter(f => !isVideo(f.path));
-  const shown = { fotos: photos, videos }[kind] || files, sum = a => weight(a.reduce((n, f) => n + f.size, 0));
-  const item = f => {
-    const inner = `<div class="media">${isVideo(f.path) ? `<video src="${esc(url(f.path))}#t=0.1" preload="metadata" muted playsinline></video><span class="badge">Vídeo</span>` : thumb(f.path)}</div>
-      <div><h3>${weight(f.size)}</h3><p>${esc(f.uses.map(u => u.label).filter((l, i, a) => a.indexOf(l) === i).join(', ') || f.path.split('/').at(-2))}</p><p class="file">${esc(f.path.split('/').pop())}</p>${f.note ? `<span class="tag">${f.note}</span>` : ''}</div>`;
-    return f.uses.length ? `<a class="card" href="${f.uses[0].href}">${inner}</a>` : `<div class="card">${inner}</div>`;
-  };
+  const sum = a => weight(a.reduce((n, f) => n + f.size, 0)), loose = files.filter(f => !f.uses.length);
+  const byName = (a, b) => a.path.localeCompare(b.path, 'pt-BR', { numeric: true });
+  const image = f => isVideo(f.path) ? `<video src="${esc(url(f.path))}#t=0.1" preload="metadata" muted playsinline></video>` : thumb(f.path);
+  const item = f => `<div class="card pick ${chosen.has(f.path) ? 'on' : ''}">
+      <label class="media">${image(f)}${isVideo(f.path) ? '<span class="badge">Vídeo</span>' : ''}<input type="checkbox" class="tick" data-pick="${esc(f.path)}" aria-label="Selecionar ${esc(f.path.split('/').pop())}" ${chosen.has(f.path) ? 'checked' : ''}></label>
+      <div><h3>${esc(f.path.split('/').pop())}</h3><p>${weight(f.size)}</p>
+        ${f.uses.length ? `<p>Em ${f.uses.map(u => `<a class="to" href="${u.href}">${esc(u.label)}</a>`).join(', ')}</p>` : '<span class="tag light">Sem uso</span>'}${f.fresh ? '<span class="tag">Ainda não publicada</span>' : ''}</div></div>`;
+  const grid = a => `<div class="cards small">${a.map(item).join('')}</div>`;
+  const buttons = `<div class="row">${btn('up-files', 'Subir arquivos')}<button type="button" class="solid" data-act="up-folder">Subir pasta</button></div>`;
+  const goal = target && data.projetos.projetos.includes(target) ? `<p class="hint">Marque as mídias que você quer adicionar a <b>${esc(target.titulo || 'Sem título')}</b>.</p>` : '';
+
+  if (folder) {
+    const inside = files.filter(f => folderOf(f.path) === folder).sort(byName);
+    return `<div class="crumbs"><a class="btn plain" href="#/midias">← Pastas</a><h1>${esc(folder.replaceAll('/', ' / '))}</h1></div>
+      <div class="page"><div class="page-head"><p>${count(inside.length)}, ${sum(inside)}</p>${buttons}</div>
+      ${goal || '<p class="hint">Clique nas mídias para selecionar. Segure Shift para pegar várias em sequência.</p>'}
+      ${inside.length ? grid(inside) : '<p>Esta pasta está vazia. Suba arquivos ou arraste para cá.</p>'}</div>`;
+  }
+
+  if (kind === 'soltas' && !loose.length) kind = '';
+  const folders = new Map();
+  for (const f of [...files].sort(byName)) { const d = folderOf(f.path); folders.set(d, [...folders.get(d) || [], f]); }
+  const tile = ([name, a]) => `<div class="card folder">
+      <a href="#/midias/${esc(name)}"><div class="media mosaic">${a.slice(0, 4).map(f => `<div class="media">${image(f)}</div>`).join('')}</div>
+      <div><h3>${esc(name.replaceAll('/', ' / '))}</h3><p>${count(a.length)}, ${sum(a)}</p></div></a>
+      <input type="checkbox" class="tick" data-folder="${esc(name)}" aria-label="Selecionar a pasta ${esc(name)}" ${a.every(f => chosen.has(f.path)) ? 'checked' : ''}></div>`;
   return `<div class="page">
     <section class="panel space ${part > 90 ? 'full' : ''}"><h1>${weight(total)} de 1 GB</h1>
       <div class="gauge" role="meter" aria-label="Espaço usado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(part)}"><i style="width:${Math.max(part, .5).toFixed(2)}%"></i></div>
-      <p>${number(part)}% usado. Ainda cabem ${weight(Math.max(0, LIMIT - total))}.</p>
-      <p class="hint">Fotos: ${sum(photos)}. Vídeos: ${sum(videos)}. Páginas do site: ${weight(code)}. Vídeos do YouTube não ocupam espaço.</p></section>
-    <div class="page-head"><div class="options" role="group" aria-label="Mostrar">${[['', `Todas (${files.length})`], ['fotos', `Fotos (${photos.length})`], ['videos', `Vídeos (${videos.length})`]].map(([v, l]) => btn('kind', l, `data-value="${v}" aria-pressed="${v === kind}"`)).join('')}</div></div>
-    <p class="hint">Das mais pesadas para as mais leves. Clique em uma para abrir o projeto onde ela está.</p>
-    <div class="cards small">${shown.map(item).join('')}</div></div>`;
+      <p class="hint">${number(part)}% usado, ainda cabem ${weight(Math.max(0, LIMIT - total))}. Vídeos do YouTube não ocupam espaço.</p></section>
+    <div class="page-head"><div class="options" role="group" aria-label="Mostrar">${[['', `Pastas (${folders.size})`], ['todas', `Mais pesadas (${files.length})`], ...loose.length ? [['soltas', `Sem uso (${loose.length})`]] : []].map(([v, l]) => btn('kind', l, `data-value="${v}" aria-pressed="${v === kind}"`)).join('')}</div>${buttons}</div>
+    ${goal || `<p class="hint">${kind === 'soltas' ? 'Estas mídias não aparecem em nenhum projeto.' : kind ? 'Clique nas mídias para selecionar.' : 'Clique em uma pasta para abrir. Você também pode arrastar pastas inteiras do computador para cá.'}</p>`}
+    ${kind ? grid(kind === 'soltas' ? loose : files) : `<div class="cards">${[...folders].map(tile).join('')}</div>`}</div>`;
+}
+
+function mediaTray() {
+  const picked = usage().files.filter(f => chosen.has(f.path));
+  if (!picked.length) return '';
+  const goal = target && data.projetos.projetos.includes(target);
+  return `<section class="tray" aria-label="Mídias selecionadas"><header><p>${count(picked.length)}, ${weight(picked.reduce((n, f) => n + f.size, 0))}</p>${btn('unpick', 'Limpar seleção', '', 'plain')}</header>
+    <div class="row">${goal ? `<button type="button" class="solid" data-act="use-in" data-i="${data.projetos.projetos.indexOf(target)}">Adicionar a ${esc(target.titulo || 'Sem título')}</button>` : btn('use', 'Usar em um projeto')}${app.querySelector('[data-pick]') ? btn('pick-all', 'Selecionar todas desta tela') : ''}${btn('delete-media', 'Apagar', '', 'danger')}</div></section>`;
+}
+// Atualiza as marcas sem redesenhar a página, para as fotos não piscarem
+function syncPicks() {
+  app.querySelectorAll('[data-pick]').forEach(t => { t.checked = chosen.has(t.dataset.pick); t.closest('.card').classList.toggle('on', t.checked); });
+  const files = usage().files;
+  app.querySelectorAll('[data-folder]').forEach(t => {
+    const inside = files.filter(f => folderOf(f.path) === t.dataset.folder), n = inside.filter(f => chosen.has(f.path)).length;
+    t.checked = n > 0 && n === inside.length; t.indeterminate = n > 0 && n < inside.length;
+  });
+  renderTray();
+}
+function deleteMedia() {
+  const gone = new Set(chosen), hit = p => gone.has(String(p || '').replace(/^\//, ''));
+  removing(`${count(gone.size)} ${gone.size === 1 ? 'apagada' : 'apagadas'}. Sai do site quando você publicar`, () => {
+    for (const p of data.projetos.projetos) {
+      if (hit(p.capa)) delete p.capa;
+      if (list(p.blocos).some(b => hit(b.url))) p.blocos = p.blocos.filter(b => !hit(b.url));
+    }
+    const { site, sobre } = data.site;
+    if (hit(site.foto)) site.foto = '';
+    if (hit(sobre.retrato)) sobre.retrato = '';
+    for (const path of gone) if (paths.has(path)) removed.add(path); else uploads.get(path).keep = false;
+    chosen.clear();
+  });
 }
 
 let loginError = '', keepKey = false;
@@ -419,15 +516,15 @@ function grow(root = document) {
 }
 function renderTray() {
   const v = view();
-  tray.innerHTML = v.name === 'projeto' ? trayHTML(v.p) : '';
+  tray.innerHTML = v.name === 'projeto' ? trayHTML(v.p) : v.name === 'midias' ? mediaTray() : '';
   document.documentElement.style.setProperty('--tray', `${tray.firstElementChild?.offsetHeight || 0}px`);
 }
 let shown = '';
 function render() {
-  const v = view(), key = v.name + (v.i ?? ''), y = scrollY, same = key === shown;
+  const v = view(), key = v.name + (v.i ?? v.folder ?? ''), y = scrollY, same = key === shown;
   if (!same) selected = -1;
-  app.innerHTML = { login: loginPage, projetos: projectsPage, projeto: () => projectPage(v), sobre: sitePage, midias: mediaPage }[v.name]();
-  renderHeader(); renderTray(); grow();
+  app.innerHTML = { login: loginPage, projetos: projectsPage, projeto: () => projectPage(v), sobre: sitePage, midias: () => mediaPage(v) }[v.name]();
+  renderHeader(); renderTray(); if (v.name === 'midias') syncPicks(); grow();
   scrollTo({ top: same ? y : 0, behavior: 'instant' });
   shown = key;
   document.title = `${v.name === 'projeto' ? v.p.titulo || 'Sem título' : 'Painel'} — Alice Beyruth`;
@@ -454,7 +551,7 @@ function say(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(hideToast, 10000);
 }
-const remember = () => { undo = { data: JSON.stringify(data), hash: location.hash }; };
+const remember = () => { undo = { data: JSON.stringify(data), hash: location.hash, removed: [...removed], kept: [...uploads].filter(([, u]) => u.keep).map(([path]) => path), target: data.projetos.projetos.indexOf(target) }; };
 function removing(message, change) { remember(); change(); render(); say(message); }
 
 function ask({ title, body, actions, cls = '' }) {
@@ -516,13 +613,14 @@ function put(path, value) {
 const move = (a, from, to) => a.splice(to, 0, ...a.splice(from, 1));
 const folder = p => slugify(p.slug) || slugify(p.titulo) || 'projeto';
 
+const newBlock = (path, many) => ({ tipo: 'midia', url: path, largura: many ? 'metade' : 'inteira', proporcao: isVideo(path) ? '16:9' : many ? '3:2' : 'auto' });
 async function addMedia(files) {
   const { p } = view();
-  const done = await addFiles(files, folder(p));
+  const done = await addFiles(inOrder(files), folder(p));
   if (!done.length) return;
   p.blocos ||= [];
   const start = p.blocos.length;
-  done.forEach(path => p.blocos.push({ tipo: 'midia', url: path, largura: done.length > 1 ? 'metade' : 'inteira', proporcao: isVideo(path) ? '16:9' : done.length > 1 ? '3:2' : 'auto' }));
+  done.forEach(path => p.blocos.push(newBlock(path, done.length > 1)));
   render(); select(start, true);
 }
 async function setCover(files) {
@@ -531,7 +629,7 @@ async function setCover(files) {
 }
 
 // Desfazer só vale logo depois: qualquer outra mudança encerra a oferta, para não levar junto o que veio depois.
-const NEUTRAL = ['undo', 'filter', 'kind', 'preview', 'size', 'close', 'deselect', 'publish', 'discard', 'logout'];
+const NEUTRAL = ['undo', 'filter', 'kind', 'unpick', 'pick-all', 'use', 'preview', 'size', 'close', 'deselect', 'publish', 'discard', 'logout'];
 const forget = () => { undo = null; hideToast(); };
 const actions = {
   filter: el => { filter = el.dataset.value; render(); },
@@ -589,12 +687,38 @@ const actions = {
   undo: () => {
     if (!undo) return;
     data = JSON.parse(undo.data); selected = -1; hideToast();
+    target = data.projetos.projetos[undo.target] || null;
+    removed.clear(); undo.removed.forEach(path => removed.add(path));
+    uploads.forEach((u, path) => { u.keep = undo.kept.includes(path); });
     const { hash } = undo; undo = null;
     if (location.hash !== hash) location.hash = hash; else render();
   },
   publish: () => ask({ title: 'Publicar no site?', body: `<ul>${changes().map(([what, name]) => `<li><span>${what}</span> ${esc(name)}</li>`).join('') || '<li>Ajustes no conteúdo</li>'}</ul>`, actions: [['close', 'Continuar editando'], ['publish-now', 'Publicar', true]] }),
   'publish-now': () => { dialog.close(); publish(); },
   'other-key': () => { dialog.close(); logout('Suas alterações estão guardadas nesta aba. Entre com outra chave para continuar.'); },
+  'up-files': () => pick(files => addToLibrary(files, view().folder), { multiple: true }),
+  'up-folder': () => pick(files => addToLibrary(files, view().folder), { multiple: true, dir: true }),
+  'from-media': () => { target = view().p; chosen.clear(); location.hash = '#/midias'; },
+  unpick: () => { chosen.clear(); syncPicks(); },
+  'pick-all': () => { app.querySelectorAll('[data-pick]').forEach(t => chosen.add(t.dataset.pick)); syncPicks(); },
+  use: () => ask({ title: 'Adicionar a qual projeto?', body: `<div class="choices">${data.projetos.projetos.map((p, i) => btn('use-in', esc(p.titulo || 'Sem título'), `data-i="${i}"`)).join('')}</div>`, actions: [['close', 'Cancelar']] }),
+  'use-in': el => {
+    const p = data.projetos.projetos[el.dataset.i], many = chosen.size > 1;
+    dialog.close();
+    const start = (p.blocos ||= []).length;
+    for (const { path } of usage().files.filter(f => chosen.has(f.path)).sort((a, b) => a.path.localeCompare(b.path, 'pt-BR', { numeric: true }))) p.blocos.push(newBlock(path, many));
+    target = null; chosen.clear();
+    location.hash = `#/projeto/${el.dataset.i}`;
+    setTimeout(() => select(start, true), 50);
+  },
+  'delete-media': () => {
+    const uses = new Map();
+    let n = 0;
+    for (const f of usage().files) if (chosen.has(f.path) && f.uses.length) { n++; f.uses.forEach(u => uses.set(u.href, u.label)); }
+    if (!n) return deleteMedia();
+    ask({ title: `Apagar ${count(chosen.size)}?`, body: `<p>${n === 1 ? 'Uma delas está em uso e também sai' : `${n} estão em uso e também saem`} destas páginas:</p><ul>${[...uses.values()].map(l => `<li>${esc(l)}</li>`).join('')}</ul><p class="hint">O site só muda quando você publicar.</p>`, actions: [['close', 'Cancelar'], ['delete-media-now', 'Apagar', true]] });
+  },
+  'delete-media-now': () => { dialog.close(); deleteMedia(); },
   kind: el => { kind = el.dataset.value; render(); },
   force: () => { dialog.close(); publish(true); },
   discard: () => ask({ title: 'Descartar as alterações?', body: '<p>O painel volta ao que está publicado. Isso não dá para desfazer.</p>', actions: [['close', 'Continuar editando', true], ['reload', 'Descartar tudo', false, true]] }),
@@ -649,8 +773,22 @@ document.addEventListener('input', e => {
     renderHeader();
   } else if (t.dataset.color) { put(t.dataset.color, t.value); renderHeader(); }
 });
+let shift = false, last = '';
+document.addEventListener('pointerdown', e => { shift = e.shiftKey; });
+document.addEventListener('keydown', e => { shift = e.shiftKey; }, true);
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset.pick || t.dataset.folder) {
+    let some = [t.dataset.pick];
+    if (t.dataset.folder) some = usage().files.map(f => f.path).filter(path => folderOf(path) === t.dataset.folder);
+    else if (shift) {
+      const all = [...app.querySelectorAll('[data-pick]')].map(x => x.dataset.pick), a = all.indexOf(last), b = all.indexOf(t.dataset.pick);
+      if (a >= 0) some = all.slice(Math.min(a, b), Math.max(a, b) + 1);
+    }
+    some.forEach(path => t.checked ? chosen.add(path) : chosen.delete(path));
+    if (t.dataset.pick) last = t.dataset.pick;
+    return syncPicks();
+  }
   if ('visible' in t.dataset) { forget(); view().p.visivel = t.checked; render(); $('[data-visible]').focus({ preventScroll: true }); }
   else if (t.dataset.color) render();
   else if (t.dataset.path === 'slug') { put('slug', slugify(t.value) || slugify(view().p.titulo)); render(); }
@@ -661,6 +799,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.dataset?.path === 'titulo') e.preventDefault();
   if (dialog.open) return;
   if (e.key === 'Escape' && selected >= 0) select(-1);
+  if (e.key === 'Escape' && chosen.size) { chosen.clear(); syncPicks(); }
   if (e.target.matches?.('.media[data-block]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(+e.target.dataset.block); tray.querySelector('.options button')?.focus(); }
 });
 
@@ -680,7 +819,7 @@ document.addEventListener('dragover', e => {
   if (!dragging) {
     if (!hasFiles(e)) return;
     e.preventDefault();
-    app.querySelector('.drop')?.classList.toggle('over', !e.target.closest('[data-cover]'));
+    (app.querySelector('.drop') || (view().name === 'midias' && app.querySelector('.page')))?.classList.toggle('over', !e.target.closest('[data-cover]'));
     return;
   }
   const el = e.target.closest('[data-drag]');
@@ -708,10 +847,11 @@ document.addEventListener('drop', e => {
   } else if (hasFiles(e)) {
     e.preventDefault();
     clear();
-    if (view().name !== 'projeto' || busy) return;
-    const files = [...e.dataTransfer.files];
+    const v = view();
+    if (!['projeto', 'midias'].includes(v.name) || busy) return;
+    const cover = e.target.closest('[data-cover]');
     forget();
-    e.target.closest('[data-cover]') ? setCover(files) : addMedia(files);
+    dropped(e.dataTransfer).then(files => v.name === 'midias' ? addToLibrary(files, v.folder) : cover ? setCover(files) : addMedia(files));
   }
 });
 document.addEventListener('dragend', () => { dragging = null; clear(); });
@@ -725,11 +865,12 @@ document.addEventListener('error', e => {
 
 document.addEventListener('toggle', e => { if (e.target.matches('details') && e.target.isConnected) more = e.target.open; }, true);
 addEventListener('hashchange', () => {
+  if (!/^(midias)$/.test(view().name)) { target = null; chosen.clear(); }
   // Projeto novo que ficou em branco não vira um card vazio
   const all = data?.projetos.projetos, blank = p => !p.titulo && !p.slug && !p.capa && !p.texto && !list(p.blocos).length;
   if (all && view().name !== 'projeto') data.projetos.projetos = all.filter(p => !blank(p));
   render();
 });
-addEventListener('beforeunload', e => { if (dirty() || logout.kept) e.preventDefault(); });
+addEventListener('beforeunload', e => { if (busy || dirty() || logout.kept) e.preventDefault(); });
 
 if (token) { app.innerHTML = '<p class="message">Abrindo…</p>'; enter(); } else render();
