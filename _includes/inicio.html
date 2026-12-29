@@ -1,0 +1,15 @@
+<section class="hero"><h1>{% assign palavras = dados.nome | split: ' ' %}{% for w in palavras %}<span class="piece">{{ w | escape }}</span> {% endfor %}</h1></section>
+<section class="gallery" id="galeria" aria-label="Galeria"><div class="cards">
+{%- for x in projetos -%}{%- if x.visivel != false %}
+<a class="card" href="/projeto/{{ x.slug }}/">
+<div class="meta"><h3>{{ x.titulo | escape }}</h3><p class="grey">{{ x.cliente | escape }}</p></div>
+<div class="media"{% if x.capa == nil or x.capa == '' %} style="background:{{ x.cor | escape }}"{% endif %}>{% include midia.html url=x.capa alt='' %}</div>
+<div class="meta grey"><p>{{ x.ano | escape }}</p><p>{{ x.categoria | escape }}</p></div></a>
+{%- endif -%}{%- endfor %}
+</div></section>
+<section class="about" id="sobre" aria-label="Sobre">
+<p class="pre">{{ sobre.texto | escape }}</p>
+<div class="media portrait">{% capture alt %}Retrato de {{ dados.nome }}{% endcapture %}{% include midia.html url=sobre.retrato alt=alt %}</div>
+<footer class="contacts"><ul><li><a class="btn" href="mailto:{{ dados.email | escape }}">{{ dados.email | escape }}</a></li>
+{%- for l in sobre.links %}<li><a class="btn" href="{{ l.url | escape }}" rel="noopener">{{ l.nome | escape }}</a></li>{% endfor -%}
+</ul></footer></section>

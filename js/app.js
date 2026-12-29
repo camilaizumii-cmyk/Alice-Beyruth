@@ -4,10 +4,11 @@ import { playerHTML, startPlayers } from './player.js?v=5';
 const app = document.getElementById('app');
 const header = document.getElementById('header');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let data, homeView, homeScroll = 0, current = null, pendingSection = null, filter = '', failed = false;
+let data, homeView, homeScroll = 0, current = null, pendingSection = null, filter = '';
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const src = p => esc(String(p).replace(/^\//, ''));
+const src = p => esc(/^[a-z]+:/i.test(p) ? p : `/${String(p).replace(/^\//, '')}`);
+const path = slug => slug ? `/projeto/${slug}/` : '/';
 const isVideo = p => /\.(mp4|webm|mov|m4v|ogv)$/i.test(p);
 const safeUrl = u => /^(https?:|mailto:)/i.test(u || '') ? esc(u) : '';
 const color = c => CSS.supports('color', c) ? c : '#9e9e9e';
@@ -68,11 +69,11 @@ function renderHeader(project) {
   header.classList.toggle('case-bar', !!project);
   header.innerHTML = `<div class="id">
       ${project ? '' : `<p class="place">${esc(text(data.site.cidade))} <time></time></p>`}
-      <a class="name" href="#/" data-section="topo">${esc(text(data.site.nome))}</a>
+      <a class="name" href="/" data-section="topo">${esc(text(data.site.nome))}</a>
     </div>
     <nav aria-label="Menu"><ul>
-      ${button('Galeria', 'href="#/" data-section="galeria"')}
-      ${button('Sobre', 'href="#/" data-section="sobre"')}
+      ${button('Galeria', 'href="/#galeria" data-section="galeria"')}
+      ${button('Sobre', 'href="/#sobre" data-section="sobre"')}
     </ul></nav>`;
   tickClock();
 }
@@ -86,7 +87,7 @@ function tickClock() {
 const surface = (url, fill) => url ? '' : `background:${esc(fill)}`;
 
 function card(p, i) {
-  return `<a class="card" href="#/projeto/${esc(p.slug)}" data-slug="${esc(p.slug)}" data-category="${esc(p.category)}">
+  return `<a class="card" href="${path(p.slug)}" data-slug="${esc(p.slug)}" data-category="${esc(p.category)}">
     <div class="meta"><h3>${esc(p.title)}</h3><p class="grey">${esc(p.client)}</p></div>
     <div class="media" style="${surface(p.cover, p.color)}">${inside(p.cover, '', false, i < 3)}</div>
     <div class="meta grey"><p>${esc(p.year)}</p><p>${esc(p.category)}</p></div></a>`;
@@ -114,7 +115,6 @@ function home() {
       ${button('Todos', 'type="button" data-filter="" aria-pressed="true"', 'button')}
       ${categories.map(c => button(c, `type="button" data-filter="${esc(c)}" aria-pressed="false"`, 'button')).join('')}
     </ul></div>
-    ${failed ? '<p style="padding:var(--pad)">Os projetos não carregaram (confira o projetos.json).</p>' : ''}
     <div class="cards">${data.projects.map(card).join('')}</div>
   </section>
   <section class="about" id="sobre" aria-label="Sobre">
@@ -151,8 +151,8 @@ function casePage(p) {
     <div class="blocks">${blocks}</div>
     ${p.credits.length ? `<dl class="credits">${p.credits.map(c => `<div><dt class="grey">${esc(c.role)}</dt><dd class="pre">${esc(c.names)}</dd></div>`).join('')}</dl>` : ''}
     ${n > 1 ? `<nav class="bar pager" aria-label="Projetos">
-      <a class="btn prev" href="#/projeto/${esc(prev.slug)}" aria-label="Anterior: ${esc(prev.title)}">${ARROW}${esc(prev.title)}</a>
-      <a class="btn next" href="#/projeto/${esc(next.slug)}" aria-label="Próximo: ${esc(next.title)}">${esc(next.title)}${ARROW}</a></nav>` : ''}
+      <a class="btn prev" href="${path(prev.slug)}" aria-label="Anterior: ${esc(prev.title)}">${ARROW}${esc(prev.title)}</a>
+      <a class="btn next" href="${path(next.slug)}" aria-label="Próximo: ${esc(next.title)}">${esc(next.title)}${ARROW}</a></nav>` : ''}
   </article>`;
 }
 
@@ -182,10 +182,25 @@ function spy() {
   header.querySelectorAll('nav [data-section]').forEach(a => a.dataset.section === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 }
 
+// Os mesmos títulos que o _layouts/site.html dá a cada página.
+function title(project) {
+  const nome = text(data.site.nome), cargo = text(data.site.descricao);
+  if (project) return `${[project.title, project.client].filter(Boolean).join(', ')} | ${nome}`;
+  return cargo && cargo.length <= 60 ? `${nome} | ${cargo}` : nome;
+}
+
 let caseView;
+function navigate(url) {
+  if (url !== location.pathname) history.pushState(null, '', url);
+  route();
+}
 function route() {
-  const slug = location.hash.match(/^#\/projeto\/(.+)$/)?.[1];
+  // Links antigos, com #/projeto/..., continuam valendo: viram o endereço novo.
+  const old = location.hash.match(/^#\/(?:projeto\/([^/]+))?/);
+  const slug = old ? old[1] : location.pathname.match(/^\/projeto\/([^/]+)/)?.[1];
   const project = slug && data.projects.find(p => p.slug === slug);
+  const url = path(project?.slug);
+  if (old || location.pathname !== url) history.replaceState(null, '', url);
   const from = current;
   if (from === '') homeScroll = scrollY;
   current = project ? project.slug : '';
@@ -219,7 +234,8 @@ function route() {
       spy();
     }
     pendingSection = null;
-    document.title = project ? `${project.title} — ${data.site.nome}` : data.site.nome;
+    document.title = title(project);
+    document.querySelector('link[rel=canonical]')?.setAttribute('href', `https://alicebeyruth.com${url}`);
     if (from !== null) app.focus({ preventScroll: true });
   };
   const clean = () => app.querySelectorAll('[style*="view-transition-name"]').forEach(el => el.style.viewTransitionName = '');
@@ -228,11 +244,15 @@ function route() {
 }
 
 document.addEventListener('click', e => {
+  // Sem os dados, ou para abrir em outra aba, o link funciona como um link comum.
+  if (!data || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = e.target.closest('a[href^="/"]:not([data-section])');
+  if (link) { e.preventDefault(); navigate(link.getAttribute('href')); }
   const section = e.target.closest('[data-section]');
   if (section) {
     e.preventDefault();
     if (current === '') goTo(section.dataset.section);
-    else { pendingSection = section.dataset.section; location.hash = '#/'; }
+    else { pendingSection = section.dataset.section; navigate('/'); }
   }
   const pick = e.target.closest('[data-filter]');
   if (pick) setFilter(pick.dataset.filter === filter ? '' : pick.dataset.filter);
@@ -245,7 +265,7 @@ addEventListener('keydown', e => {
   if (!current || document.fullscreenElement || e.altKey || e.metaKey || e.ctrlKey || e.target.matches('video,input,textarea')) return;
   const sel = { ArrowLeft: '.prev', ArrowRight: '.next' }[e.key];
   if (sel) app.querySelector(sel)?.click();
-  if (e.key === 'Escape') location.hash = '#/';
+  if (e.key === 'Escape') navigate('/');
 });
 let ticking = false;
 addEventListener('scroll', () => {
@@ -274,18 +294,16 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 history.scrollRestoration = 'manual';
 // Na prévia do painel (/admin), o conteúdo ainda não publicado vem da janela do painel.
 const draft = location.search === '?previa' && parent !== window && parent.previa;
-const load = async path => draft ? draft[path] : fetch(path, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); });
-Promise.all([
-  load('content/site.json'),
-  // Um erro de digitação no projetos.json não derruba o resto do site.
-  load('projetos.json').catch(err => { console.error(err); failed = true; return {}; })
-]).then(([content, raw]) => {
+const load = async file => draft ? draft[file] : fetch(`/${file}`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${file}: ${r.status}`); return r.json(); });
+Promise.all([load('content/site.json'), load('projetos.json')]).then(([content, raw]) => {
   data = { site: content.site, sobre: content.sobre, projects: normalize(raw) };
-  document.querySelector('meta[name=description]').content = data.site.descricao || '';
+  app.innerHTML = '';
+  pendingSection = location.hash.match(/^#(galeria|sobre)$/)?.[1] || null;
   route();
-  addEventListener('hashchange', route);
+  addEventListener('popstate', route);
   setInterval(tickClock, 1000);
 }).catch(err => {
   console.error(err);
-  app.innerHTML = '<p class="message">O conteúdo não carregou. Recarregue a página.</p>';
+  // Mostra a página como ela veio do servidor, com os textos e as fotos.
+  document.documentElement.classList.remove('js');
 });

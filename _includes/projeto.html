@@ -1,0 +1,13 @@
+<article class="case">
+<header><p>{{ p.cliente | escape }}{% if p.cliente and p.ano %} / {% endif %}{{ p.ano | escape }}</p><h1>{{ p.titulo | escape }}</h1>
+<div class="intro"><p class="pre">{{ p.texto | escape }}</p>{% if p.reconhecimentos %}<p class="pre grey">{{ p.reconhecimentos | escape }}</p>{% endif %}</div></header>
+<div class="blocks">
+{%- for b in p.blocos -%}
+{%- if b.tipo == 'texto' %}<p class="text pre">{{ b.texto | escape }}</p>
+{%- elsif b.url and b.url != '' %}{% assign alt = b.descricao | default: p.titulo %}<div class="media natural {{ b.largura | escape }}">{% include midia.html url=b.url alt=alt %}</div>
+{%- endif -%}
+{%- endfor -%}
+</div>
+{% if p.ficha.size > 0 %}<dl class="credits">{% for c in p.ficha %}<div><dt class="grey">{{ c.funcao | escape }}</dt><dd class="pre">{{ c.nomes | escape }}</dd></div>{% endfor %}</dl>{% endif %}
+<nav class="bar pager" aria-label="Projetos"><a class="btn" href="/#galeria">Todos os projetos</a></nav>
+</article>
