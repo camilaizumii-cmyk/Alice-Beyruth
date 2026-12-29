@@ -272,7 +272,9 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 }
 
 history.scrollRestoration = 'manual';
-const load = path => fetch(path, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); });
+// Na prévia do painel (/admin), o conteúdo ainda não publicado vem da janela do painel.
+const draft = location.search === '?previa' && parent !== window && parent.previa;
+const load = async path => draft ? draft[path] : fetch(path, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); });
 Promise.all([
   load('content/site.json'),
   // Um erro de digitação no projetos.json não derruba o resto do site.
