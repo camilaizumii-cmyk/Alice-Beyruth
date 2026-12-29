@@ -60,7 +60,7 @@ main:focus{outline:0}
 .badge{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:4px;background:var(--paper);font-size:13px;pointer-events:none}
 
 /* Projetos */
-.page{padding:var(--pad)}
+.page{padding:var(--pad) var(--pad) calc(var(--pad) + var(--tray))}
 .page-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:var(--gap)}
 .page-head+.hint{margin-bottom:16px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
@@ -82,6 +82,25 @@ main:focus{outline:0}
 .cards.small{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .card .file{font-size:13px}
 div.card{cursor:default}
+.page.over{outline:3px dashed var(--go);outline-offset:-8px}
+.page:has(.space,.pick){min-height:calc(100svh - var(--bar))}
+.card .to{text-decoration:underline;text-underline-offset:2px}
+.tag+.tag{margin-left:4px}
+.tag.light{background:var(--ground);color:var(--soft)}
+.tick{position:absolute;top:8px;left:8px;width:22px;height:22px;accent-color:var(--go);cursor:pointer}
+.pick .media{cursor:pointer;user-select:none;-webkit-user-select:none}
+.pick.on,.folder:has(.tick:checked){border-color:var(--go);box-shadow:0 0 0 2px var(--go)}
+.folder{position:relative}
+.folder>a{display:block}
+.folder>a>div:last-child{padding:0 14px 14px}
+.folder .tick{top:18px;left:18px}
+.mosaic{display:grid;grid-template:1fr 1fr/1fr 1fr;gap:4px}
+.mosaic .media{aspect-ratio:auto;margin:0;border-radius:2px;background:var(--ground)}
+.mosaic .media:only-child{grid-area:1/1/3/3}
+.mosaic .media :is(img,video){object-fit:cover}
+@media (hover:hover){.folder:hover,.pick:hover{border-color:var(--ink)}}
+.choices{display:grid;gap:4px;max-height:45svh;overflow:auto;padding:2px}
+.choices .btn{justify-content:flex-start;white-space:normal;text-align:left}
 
 /* Marca de onde a peça arrastada vai cair */
 [data-drag]{position:relative}
