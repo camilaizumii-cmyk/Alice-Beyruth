@@ -1,0 +1,9 @@
+{%- assign u = include.url | default: '' -%}
+{%- assign primeira = u | slice: 0 -%}
+{%- if u == '' -%}
+{%- elsif u contains 'youtu' or u contains 'vimeo.com' -%}<a href="{{ u | escape }}">Assistir ao vídeo: {{ include.alt | escape }}</a>
+{%- else -%}
+{%- unless u contains '://' or primeira == '/' -%}{%- assign u = u | prepend: '/' -%}{%- endunless -%}
+{%- if u contains '.mp4' or u contains '.webm' or u contains '.mov' or u contains '.m4v' or u contains '.ogv' -%}<video src="{{ u | escape }}" preload="none" controls muted playsinline aria-label="{{ include.alt | escape }}"></video>
+{%- else -%}<img src="{{ u | escape }}" alt="{{ include.alt | escape }}" loading="lazy">{%- endif -%}
+{%- endif -%}

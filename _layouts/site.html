@@ -1,0 +1,90 @@
+{%- comment -%} Página única do site: início, projeto ou endereço que não existe. O js/app.js assume depois de carregar. {%- endcomment -%}
+{%- assign dados = site.data.content.site.site -%}
+{%- assign sobre = site.data.content.site.sobre -%}
+{%- assign projetos = site.data.projetos.projetos -%}
+{%- assign p = nil -%}
+{%- for item in projetos -%}
+  {%- assign url = '/projeto/' | append: item.slug | append: '/' -%}
+  {%- if url == page.url and item.visivel != false -%}{%- assign p = item -%}{%- endif -%}
+{%- endfor -%}
+{%- assign cargo = dados.descricao | normalize_whitespace -%}
+{%- assign inicio = cargo | slice: 0 | downcase -%}
+{%- assign resto = cargo | slice: 1, 300 -%}
+{%- assign cargo_frase = inicio | append: resto -%}
+{%- assign imagem = nil -%}
+{%- if p -%}
+  {%- capture titulo -%}{{ p.titulo }}{% if p.cliente and p.cliente != '' %}, {{ p.cliente }}{% endif %} | {{ dados.nome }}{%- endcapture -%}
+  {%- assign descricao = p.texto | normalize_whitespace -%}
+  {%- if descricao == '' -%}
+    {%- capture descricao -%}{{ p.titulo }}{% if p.cliente and p.cliente != '' %}, {{ p.cliente }}{% endif %}{% if p.ano and p.ano != '' %}, {{ p.ano }}{% endif %}. {% if p.categoria and p.categoria != '' %}{{ p.categoria }} no{% else %}No{% endif %} portfólio de {{ dados.nome }}, {{ cargo_frase }}.{%- endcapture -%}
+  {%- endif -%}
+  {%- assign fotos = p.capa | append: '|' -%}
+  {%- for b in p.blocos -%}{%- assign fotos = fotos | append: b.url | append: '|' -%}{%- endfor -%}
+  {%- assign fotos = fotos | split: '|' -%}
+  {%- for f in fotos -%}
+    {%- if imagem == nil and f contains 'assets/' -%}
+      {%- unless f contains '.mp4' or f contains '.webm' or f contains '.mov' or f contains '.m4v' or f contains '.ogv' -%}{%- assign imagem = f -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- assign clientes = projetos | where: 'categoria', 'Agência' | where_exp: 'x', 'x.visivel != false' | map: 'cliente' | compact | uniq | join: ', ' -%}
+  {%- if cargo == '' or cargo.size > 60 -%}
+    {%- assign titulo = dados.nome -%}
+    {%- assign descricao = cargo -%}
+  {%- else -%}
+    {%- assign titulo = dados.nome | append: ' | ' | append: cargo -%}
+    {%- capture descricao -%}Portfólio de {{ dados.nome }}, {{ cargo_frase }}{% if dados.cidade != '' %}, em {{ dados.cidade }}{% endif %}.{% if clientes != '' %} Projetos para {{ clientes }} e outros trabalhos.{% endif %}{%- endcapture -%}
+  {%- endif -%}
+  {%- assign imagem = sobre.retrato -%}
+{%- endif -%}
+{%- assign descricao = descricao | truncate: 160, '…' -%}
+{%- if imagem and imagem != '' -%}{%- assign imagem = '/' | append: imagem | replace: '//', '/' | prepend: site.url -%}{%- else -%}{%- assign imagem = nil -%}{%- endif -%}
+{%- assign endereco = site.url | append: page.url | replace: '/index.html', '/' -%}
+{%- assign existe = false -%}
+{%- if p or page.url == '/' or page.url == '/index.html' -%}{%- assign existe = true -%}{%- endif -%}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ titulo | escape }}</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=2">
+<link rel="alternate icon" type="image/png" sizes="64x64" href="/assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#f2f2f2">
+{%- if existe %}
+<meta name="description" content="{{ descricao | escape }}">
+<link rel="canonical" href="{{ endereco }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{ dados.nome | escape }}">
+<meta property="og:url" content="{{ endereco }}">
+<meta property="og:title" content="{{ titulo | escape }}">
+<meta property="og:description" content="{{ descricao | escape }}">
+{%- if imagem %}
+<meta property="og:image" content="{{ imagem | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- endif %}
+<script type="application/ld+json">{% include dados.html %}</script>
+{%- else %}
+<meta name="robots" content="noindex">
+{%- endif %}
+<script>document.documentElement.className = 'js'</script>
+<link rel="stylesheet" href="/css/style.css?v=22">
+</head>
+<body>
+<a class="skip" href="#galeria" data-section="galeria">Pular para a galeria</a>
+<header class="bar header case-bar" id="header">
+<div class="id static"><a class="name" href="/">{{ dados.nome | escape }}</a></div>
+<nav class="static" aria-label="Menu"><ul><li><a class="btn" href="/#galeria">Galeria</a></li><li><a class="btn" href="/#sobre">Sobre</a></li></ul></nav>
+</header>
+<main id="app" tabindex="-1">
+{%- comment -%} Fica escondido enquanto o js/app.js carrega. Aparece sem JavaScript ou se o conteúdo não carregar. {%- endcomment -%}
+<div class="static">
+{% if p %}{% include projeto.html %}{% else %}{% include inicio.html %}{% endif %}
+</div>
+</main>
+<script src="/js/vendor/matter.min.js" defer></script>
+<script src="/js/app.js?v=17" type="module"></script>
+</body>
+</html>

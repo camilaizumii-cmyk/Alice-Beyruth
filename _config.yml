@@ -1,0 +1,13 @@
+# O GitHub Pages monta o site com o Jekyll. Os textos vêm do projetos.json e do content/site.json.
+url: https://alicebeyruth.com
+theme: null
+data_dir: .
+# Cada arquivo de _projetos dá um endereço a um projeto. O painel cria e apaga esses arquivos.
+collections:
+  projetos:
+    output: true
+    permalink: /projeto/:name/
+defaults:
+  - scope: { path: "", type: projetos }
+    values: { layout: site }
+exclude: [README.md, CNAME]

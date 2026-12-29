@@ -1,0 +1,7 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>{{ site.url }}/</loc></url>
+{% for p in site.data.projetos.projetos %}{% assign url = '/projeto/' | append: p.slug | append: '/' %}{% assign doc = site.projetos | where: 'url', url | first %}{% if doc and p.visivel != false %}<url><loc>{{ site.url }}{{ url }}</loc></url>
+{% endif %}{% endfor %}</urlset>

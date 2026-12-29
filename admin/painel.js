@@ -2,6 +2,8 @@
 // Nada vai para o site até clicar em Publicar, que junta tudo em um commit só.
 const REPO = 'camilaizumii-cmyk/Alice-Beyruth', BRANCH = 'main';
 const FILES = { projetos: 'projetos.json', site: 'content/site.json' };
+// Cada projeto visível tem um arquivo nesta pasta: é ele que cria a página /projeto/endereço/ e a põe no mapa do site
+const PAGES = '_projetos/';
 const KEY = 'painel-alice-chave';
 const NEW_TOKEN = 'https://github.com/settings/personal-access-tokens/new?name=Painel%20do%20site&contents=write&expires_in=366';
 
@@ -140,6 +142,9 @@ async function publish(force) {
     const current = sizes(await api(`/git/trees/${now}?recursive=1`));
     // Só sai do repositório o que foi apagado na tela Mídias (continua no histórico do GitHub)
     for (const path of removed) if (!used.has(path) && current.has(path)) { tree.push({ path, mode: '100644', type: 'blob', sha: null }); current.delete(path); }
+    const pages = new Set(data.projetos.projetos.filter(p => p.visivel !== false).map(p => `${PAGES}${p.slug}.md`));
+    for (const path of pages) if (!current.has(path)) { tree.push({ path, mode: '100644', type: 'blob', content: '---\n---\n' }); current.set(path, 8); }
+    for (const path of [...current.keys()]) if (path.startsWith(PAGES) && !pages.has(path)) { tree.push({ path, mode: '100644', type: 'blob', sha: null }); current.delete(path); }
     setState('Publicando…');
     const made = await api('/git/trees', { body: { base_tree: now, tree } });
     const message = `Painel: ${summary.map(([what, name]) => `${what.toLowerCase()} ${name}`).join(', ') || 'atualiza o conteúdo'}`;
