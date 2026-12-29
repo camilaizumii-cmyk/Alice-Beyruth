@@ -1,15 +1,17 @@
 // Painel do site: lê e grava o projetos.json, o content/site.json e as mídias direto no GitHub.
 // Nada vai para o site até clicar em Publicar, que junta tudo em um commit só.
-const REPO = 'camilaizumii-cmyk/alice-beyruth', BRANCH = 'main';
+const REPO = 'camilaizumii-cmyk/Alice-Beyruth', BRANCH = 'main';
 const FILES = { projetos: 'projetos.json', site: 'content/site.json' };
 const KEY = 'painel-alice-chave';
 const NEW_TOKEN = 'https://github.com/settings/personal-access-tokens/new?name=Painel%20do%20site&contents=write&expires_in=366';
+
+const FIX_KEY = `<a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Abra a chave no GitHub</a>, clique em <b>Edit</b>, marque o repositório <b>Alice-Beyruth</b> e deixe <b>Contents</b> em <b>Read and write</b>. Depois de salvar lá, tente de novo aqui.`;
 
 const COLORS = ['#71db99', '#fd4a4a', '#ff23be', '#ffc12d', '#5bbec5', '#94e1f8', '#fe6623', '#fbf96c'];
 const CATEGORIES = ['Agência', 'Fotografia', 'Outros'];
 const WIDTHS = [['inteira', 'Linha inteira', '100%'], ['dois-tercos', 'Dois terços', '66%'], ['metade', 'Metade', '50%'], ['terco', 'Um terço', '33%']];
 const SHAPES = [['auto', 'Original'], ['16:9', '16:9'], ['3:2', '3:2'], ['1:1', 'Quadrado'], ['4:5', '4:5'], ['2:3', '2:3'], ['9:16', '9:16']];
-const MB = 1024 * 1024;
+const MB = 1024 * 1024, LIMIT = 1024 * MB;  // o GitHub Pages aceita sites de até 1 GB
 
 const $ = s => document.querySelector(s);
 const app = $('#app'), header = $('#header'), tray = $('#tray'), toast = $('#toast'), dialog = $('#dialog'), picker = $('#picker');
@@ -26,7 +28,7 @@ let token = localStorage.getItem(KEY) || '';
 let data = null;            // o que está sendo editado
 let base = null;            // o que está publicado (texto dos dois arquivos)
 let head = '';              // commit em que a edição começou
-let paths = new Set();      // arquivos que já existem no repositório
+let paths = new Map();      // arquivos que já existem no repositório: caminho -> tamanho
 const uploads = new Map();  // mídias novas: caminho -> { blob, url }
 let more = false, selected = -1, filter = '', undo = null, state = '', busy = false, toastTimer = 0, watch = 0;
 
@@ -42,9 +44,14 @@ async function api(path, { body, raw, method = body ? 'POST' : 'GET' } = {}) {
   } catch { throw new ApiError(0, 'Sem conexão com o GitHub. Confira a internet e tente de novo.'); }
   if (r.ok) return raw ? r.text() : r.json();
   if (r.status === 401) throw new ApiError(401, 'A chave não funciona mais: ela venceu ou foi apagada. Crie outra para continuar.');
-  if (r.status === 403 || r.status === 404) throw new ApiError(r.status, 'A chave não tem permissão neste site. Crie outra seguindo os três passos.');
+  if (r.status === 429 || r.headers.has('retry-after') || (r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0')) throw new ApiError(429, 'O GitHub pediu uma pausa. Espere alguns minutos e tente de novo.');
+  if (r.status === 403 || r.status === 404) throw new ApiError(403, 'A chave não tem permissão para publicar neste site.');
   throw new ApiError(r.status, `O GitHub não aceitou o pedido (erro ${r.status}). Tente de novo em alguns minutos.`);
 }
+// O repositório é público, então qualquer chave consegue ler. Só um envio mostra se ela também grava:
+// este cria um texto solto, sempre o mesmo, que não entra no site.
+const checkWrite = () => api('/git/blobs', { body: { content: 'painel', encoding: 'utf-8' } });
+const sizes = tree => new Map(tree.tree.filter(t => t.type === 'blob').map(t => [t.path, t.size || 0]));
 const getHead = async () => (await api(`/git/ref/heads/${BRANCH}`)).object.sha;
 const getFiles = async sha => Object.fromEntries(await Promise.all(Object.entries(FILES).map(async ([k, f]) => [k, await api(`/contents/${f}?ref=${sha}`, { raw: true })])));
 
@@ -57,7 +64,7 @@ async function load() {
   next.projetos.projetos = list(next.projetos.projetos);
   for (const k of ['site', 'sobre']) next.site[k] ||= {};
   data = next; base = files; head = sha; state = ''; undo = null;
-  paths = new Set(tree.tree.map(t => t.path));
+  paths = sizes(tree);
 }
 
 const media = text => new Set(text.match(/assets\/uploads\/[^"\\]+/g) || []);
@@ -118,14 +125,14 @@ async function publish(force) {
       tree.push({ path, mode: '100644', type: 'blob', sha });
     }
     // Mídia que saiu do site também sai do repositório (continua no histórico do GitHub)
-    const current = new Set((await api(`/git/trees/${now}?recursive=1`)).tree.map(t => t.path));
+    const current = sizes(await api(`/git/trees/${now}?recursive=1`));
     for (const path of media(base.projetos + base.site)) if (!used.has(path) && current.has(path)) { tree.push({ path, mode: '100644', type: 'blob', sha: null }); current.delete(path); }
     setState('Publicando…');
     const made = await api('/git/trees', { body: { base_tree: now, tree } });
     const message = `Painel: ${summary.map(([what, name]) => `${what.toLowerCase()} ${name}`).join(', ') || 'atualiza o conteúdo'}`;
     const commit = await api('/git/commits', { body: { message: message.length > 200 ? `${message.slice(0, 199)}…` : message, tree: made.sha, parents: [now] } });
     await api(`/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha } });
-    fresh.forEach(([path]) => current.add(path));
+    fresh.forEach(([path, { blob }]) => current.set(path, blob.size));
     head = commit.sha; base = next; paths = current; undo = null;
     hideToast();
     busy = false;
@@ -134,6 +141,7 @@ async function publish(force) {
   } catch (e) {
     busy = false; setState('');
     if (e.status === 401) { logout(e.message); return; }
+    if (e.status === 403) return ask({ title: 'Não foi publicado', body: `<p>${esc(e.message)} ${FIX_KEY}</p><p class="hint">Suas alterações continuam aqui no painel. Não feche esta aba.</p>`, actions: [['other-key', 'Usar outra chave'], ['publish-now', 'Tentar de novo', true]] });
     ask({ title: 'Não foi publicado', body: `<p>${esc(e instanceof ApiError ? e.message : 'Algo deu errado. Tente de novo.')}</p><p class="hint">Suas alterações continuam aqui no painel.</p>`, actions: [['close', 'Entendi', true]] });
   }
 }
@@ -183,6 +191,7 @@ async function addFile(file, folder) {
     if (file.size > 5 * MB) throw new Error(`O GIF "${file.name}" é pesado demais. Exporte como vídeo MP4, que fica bem menor.`);
   } else if (file.type.startsWith('image/') && file.type !== 'image/svg+xml') blob = await shrink(file);
   else throw new Error(`O site não mostra arquivos como "${file.name}". Use JPG, PNG, WebP, GIF ou MP4.`);
+  if (usage().total + blob.size > LIMIT) throw new Error(`"${file.name}" não cabe: o site chegou perto de 1 GB. Veja em Mídias o que ocupa mais espaço.`);
   const ext = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/gif': 'gif', 'video/mp4': 'mp4', 'video/webm': 'webm' }[blob.type];
   const root = `assets/uploads/${folder}/${slugify(file.name.replace(/\.[^.]+$/, '')) || 'midia'}`;
   let path = `${root}.${ext}`, n = 2;
@@ -233,7 +242,7 @@ const view = () => {
   if (!data) return { name: 'login' };
   const i = location.hash.match(/^#\/projeto\/(\d+)$/)?.[1];
   if (i && data.projetos.projetos[i]) return { name: 'projeto', i: +i, p: data.projetos.projetos[i] };
-  return { name: location.hash === '#/sobre' ? 'sobre' : 'projetos' };
+  return { name: { '#/sobre': 'sobre', '#/midias': 'midias' }[location.hash] || 'projetos' };
 };
 
 function setState(message) { state = message; renderHeader(); }
@@ -242,8 +251,9 @@ function renderHeader() {
   if (v.name === 'login') return void (header.innerHTML = '<p><b>Painel do site</b></p>', header.dataset.html = '');
   const message = busy ? state : changed ? 'Alterações não publicadas' : state || 'Tudo publicado';
   const html = `<nav aria-label="Painel">
-      <a class="btn plain" href="#/" ${v.name !== 'sobre' ? 'aria-current="true"' : ''}>Projetos</a>
+      <a class="btn plain" href="#/" ${/^projeto/.test(v.name) ? 'aria-current="true"' : ''}>Projetos</a>
       <a class="btn plain" href="#/sobre" ${v.name === 'sobre' ? 'aria-current="true"' : ''}>Sobre e contato</a>
+      <a class="btn plain" href="#/midias" ${v.name === 'midias' ? 'aria-current="true"' : ''}>Mídias</a>
     </nav>
     <p class="state ${changed && !busy ? 'changed' : ''}" role="status">${esc(message)}</p>
     ${changed && !busy ? btn('discard', 'Descartar', '', 'plain') : ''}
@@ -352,7 +362,45 @@ function sitePage() {
       ${field('site.descricao', 'Frase que aparece na busca', site.descricao, { area: true })}</section></div></div>`;
 }
 
-let loginError = '';
+// Tudo o que ocupa espaço: o que está no repositório, mais o que já foi escolhido e ainda não foi publicado
+function usage() {
+  const used = new Map(), add = (part, label, href) => media(JSON.stringify(part)).forEach(path => used.set(path, [...used.get(path) || [], { label, href }]));
+  data.projetos.projetos.forEach((p, i) => add(p, p.titulo || 'Sem título', `#/projeto/${i}`));
+  add(data.site, 'Sobre e contato', '#/sobre');
+  const before = media(base.projetos + base.site), files = [];
+  let code = 0;
+  for (const [path, size] of paths) {
+    if (!path.startsWith('assets/uploads/')) code += size;
+    else files.push({ path, size, uses: used.get(path) || [], note: used.has(path) ? '' : before.has(path) ? 'Sai do site ao publicar' : 'Sem uso' });
+  }
+  for (const [path, { blob }] of uploads) if (used.has(path) && !paths.has(path)) files.push({ path, size: blob.size, uses: used.get(path), note: 'Ainda não publicada' });
+  files.sort((a, b) => b.size - a.size);
+  return { files, code, total: code + files.reduce((n, f) => n + (f.note === 'Sai do site ao publicar' ? 0 : f.size), 0) };
+}
+const number = (n, digits = 1) => n.toLocaleString('pt-BR', { maximumFractionDigits: digits });
+const weight = bytes => bytes < MB ? `${Math.max(1, Math.round(bytes / 1024))} KB` : bytes < LIMIT ? `${number(bytes / MB)} MB` : `${number(bytes / LIMIT, 2)} GB`;
+
+let kind = '';
+function mediaPage() {
+  const { files, code, total } = usage(), part = total / LIMIT * 100;
+  const videos = files.filter(f => isVideo(f.path)), photos = files.filter(f => !isVideo(f.path));
+  const shown = { fotos: photos, videos }[kind] || files, sum = a => weight(a.reduce((n, f) => n + f.size, 0));
+  const item = f => {
+    const inner = `<div class="media">${isVideo(f.path) ? `<video src="${esc(url(f.path))}#t=0.1" preload="metadata" muted playsinline></video><span class="badge">Vídeo</span>` : thumb(f.path)}</div>
+      <div><h3>${weight(f.size)}</h3><p>${esc(f.uses.map(u => u.label).filter((l, i, a) => a.indexOf(l) === i).join(', ') || f.path.split('/').at(-2))}</p><p class="file">${esc(f.path.split('/').pop())}</p>${f.note ? `<span class="tag">${f.note}</span>` : ''}</div>`;
+    return f.uses.length ? `<a class="card" href="${f.uses[0].href}">${inner}</a>` : `<div class="card">${inner}</div>`;
+  };
+  return `<div class="page">
+    <section class="panel space ${part > 90 ? 'full' : ''}"><h1>${weight(total)} de 1 GB</h1>
+      <div class="gauge" role="meter" aria-label="Espaço usado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(part)}"><i style="width:${Math.max(part, .5).toFixed(2)}%"></i></div>
+      <p>${number(part)}% usado. Ainda cabem ${weight(Math.max(0, LIMIT - total))}.</p>
+      <p class="hint">Fotos: ${sum(photos)}. Vídeos: ${sum(videos)}. Páginas do site: ${weight(code)}. Vídeos do YouTube não ocupam espaço.</p></section>
+    <div class="page-head"><div class="options" role="group" aria-label="Mostrar">${[['', `Todas (${files.length})`], ['fotos', `Fotos (${photos.length})`], ['videos', `Vídeos (${videos.length})`]].map(([v, l]) => btn('kind', l, `data-value="${v}" aria-pressed="${v === kind}"`)).join('')}</div></div>
+    <p class="hint">Das mais pesadas para as mais leves. Clique em uma para abrir o projeto onde ela está.</p>
+    <div class="cards small">${shown.map(item).join('')}</div></div>`;
+}
+
+let loginError = '', keepKey = false;
 const loginPage = () => `<div class="login"><h1>Entrar no painel</h1>
   <ol>
     <li><a href="${NEW_TOKEN}" target="_blank" rel="noopener">Crie uma chave no GitHub</a>, com a conta dona do site.</li>
@@ -360,8 +408,8 @@ const loginPage = () => `<div class="login"><h1>Entrar no painel</h1>
     <li>Gere a chave, copie e cole aqui.</li>
   </ol>
   <form id="login">
-    <label class="field"><span>Chave de acesso</span><input name="token" type="password" required autocomplete="current-password" spellcheck="false" placeholder="github_pat_…"></label>
-    ${loginError ? `<p class="error" role="alert">${esc(loginError)}</p>` : ''}
+    <label class="field"><span>Chave de acesso</span><input name="token" type="password" required autocomplete="current-password" spellcheck="false" placeholder="github_pat_…" value="${keepKey ? esc(token) : ''}"></label>
+    ${loginError ? `<p class="error" role="alert">${esc(loginError)}${keepKey ? ` ${FIX_KEY}` : ''}</p>` : ''}
     <button class="solid">Entrar</button>
   </form>
   <p class="hint">A chave fica guardada só neste navegador, então você faz isso uma vez. Ela é uma senha: não mande para ninguém.</p></div>`;
@@ -378,7 +426,7 @@ let shown = '';
 function render() {
   const v = view(), key = v.name + (v.i ?? ''), y = scrollY, same = key === shown;
   if (!same) selected = -1;
-  app.innerHTML = { login: loginPage, projetos: projectsPage, projeto: () => projectPage(v), sobre: sitePage }[v.name]();
+  app.innerHTML = { login: loginPage, projetos: projectsPage, projeto: () => projectPage(v), sobre: sitePage, midias: mediaPage }[v.name]();
   renderHeader(); renderTray(); grow();
   scrollTo({ top: same ? y : 0, behavior: 'instant' });
   shown = key;
@@ -435,7 +483,7 @@ function preview() {
 }
 
 function logout(message = '') {
-  token = ''; localStorage.removeItem(KEY); loginError = message;
+  keepKey = false; token = ''; localStorage.removeItem(KEY); loginError = message;
   // Se a chave venceu no meio da edição, o conteúdo fica guardado e volta depois de entrar de novo.
   if (message && data) logout.kept = data;
   data = null; shown = '';
@@ -443,13 +491,16 @@ function logout(message = '') {
 }
 async function enter() {
   try {
-    if (logout.kept) { await getHead(); data = logout.kept; logout.kept = null; }
+    await checkWrite();
+    if (logout.kept) { data = logout.kept; logout.kept = null; }
     else await load();
     localStorage.setItem(KEY, token);
-    loginError = '';
+    loginError = ''; keepKey = false;
   } catch (e) {
     loginError = e instanceof ApiError ? e.message : 'Algo deu errado. Tente de novo.';
-    if ([401, 403, 404].includes(e.status)) { token = ''; localStorage.removeItem(KEY); }
+    // Sem permissão, a chave continua no campo: dá para consertar no GitHub e entrar com a mesma
+    keepKey = e.status === 403;
+    if (e.status === 401) { token = ''; localStorage.removeItem(KEY); }
   }
   render();
 }
@@ -480,7 +531,7 @@ async function setCover(files) {
 }
 
 // Desfazer só vale logo depois: qualquer outra mudança encerra a oferta, para não levar junto o que veio depois.
-const NEUTRAL = ['undo', 'filter', 'preview', 'size', 'close', 'deselect', 'publish', 'discard', 'logout'];
+const NEUTRAL = ['undo', 'filter', 'kind', 'preview', 'size', 'close', 'deselect', 'publish', 'discard', 'logout'];
 const forget = () => { undo = null; hideToast(); };
 const actions = {
   filter: el => { filter = el.dataset.value; render(); },
@@ -543,6 +594,8 @@ const actions = {
   },
   publish: () => ask({ title: 'Publicar no site?', body: `<ul>${changes().map(([what, name]) => `<li><span>${what}</span> ${esc(name)}</li>`).join('') || '<li>Ajustes no conteúdo</li>'}</ul>`, actions: [['close', 'Continuar editando'], ['publish-now', 'Publicar', true]] }),
   'publish-now': () => { dialog.close(); publish(); },
+  'other-key': () => { dialog.close(); logout('Suas alterações estão guardadas nesta aba. Entre com outra chave para continuar.'); },
+  kind: el => { kind = el.dataset.value; render(); },
   force: () => { dialog.close(); publish(true); },
   discard: () => ask({ title: 'Descartar as alterações?', body: '<p>O painel volta ao que está publicado. Isso não dá para desfazer.</p>', actions: [['close', 'Continuar editando', true], ['reload', 'Descartar tudo', false, true]] }),
   reload: async () => { dialog.close(); hideToast(); try { await load(); render(); } catch (e) { ask({ title: 'Não deu para recarregar', body: `<p>${esc(e.message)}</p>`, actions: [['close', 'Entendi', true]] }); } },
