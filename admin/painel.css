@@ -74,6 +74,15 @@ main:focus{outline:0}
 @media (hover:hover){a.card:hover{border-color:var(--ink)}}
 .foot{margin-top:40px}
 
+/* Mídias */
+.space{margin-bottom:var(--pad)}
+.gauge{height:12px;border-radius:6px;background:var(--rule);overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--go)}
+.full .gauge i{background:var(--stop)}
+.cards.small{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.card .file{font-size:13px}
+div.card{cursor:default}
+
 /* Marca de onde a peça arrastada vai cair */
 [data-drag]{position:relative}
 .dragging{opacity:.3}
@@ -136,18 +145,22 @@ details>*+*{margin-top:16px}
 .toast :focus-visible{outline-color:var(--paper)}
 dialog{margin:auto;width:min(460px,calc(100vw - 32px));max-height:80svh;padding:24px;border:0;border-radius:12px;background:var(--paper);color:inherit}
 dialog::backdrop{background:rgb(0 0 0/.45)}
-dialog[open]{display:grid;gap:16px}
+/* Em coluna e não em grade: no Safari a grade esticava a janela e os botões até a altura máxima */
+dialog[open]{display:flex;flex-direction:column;gap:16px;height:fit-content}
+dialog>*{flex:none}
+dialog a{font-weight:600;text-decoration:underline;text-underline-offset:2px}
 dialog ul{display:grid;gap:6px}
 dialog li span{display:inline-block;min-width:76px;color:var(--soft)}
-dialog .actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--gap)}
-dialog.preview{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border-radius:0;gap:0;grid-template-rows:auto 1fr;background:#ddd}
+dialog .actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:var(--gap)}
+dialog.preview{display:none;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border-radius:0;gap:0;background:#ddd}
+dialog.preview[open]{display:flex}
 .preview .bar{display:flex;justify-content:space-between;align-items:center;gap:var(--gap);padding:10px var(--pad);background:var(--paper);border-bottom:1px solid var(--rule)}
-.preview iframe{width:100%;height:100%;border:0;background:var(--paper);justify-self:center}
-.preview.phone iframe{width:min(390px,100%);height:min(844px,100%);align-self:center}
+.preview iframe{flex:1 1 0;min-height:0;width:100%;border:0;background:var(--paper)}
+.preview.phone iframe{flex-basis:0;width:min(390px,100%);max-height:844px;margin:auto}
 
 @media (max-width:860px){
   :root{--pad:16px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cards,.cards.small{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .editor{grid-template-columns:minmax(0,1fr)}
   .cover{max-width:260px}
   .credit,.link-row{grid-template-columns:minmax(0,1fr);padding-bottom:16px;border-bottom:1px solid var(--rule)}
