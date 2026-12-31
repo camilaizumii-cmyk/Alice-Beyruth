@@ -222,25 +222,43 @@
       "blocos": [
         {
           "tipo": "midia",
-          "url": "assets/uploads/500t-janfev26/01.webp",
-          "largura": "metade",
-          "proporcao": "3:2"
-        },
-        {
-          "tipo": "midia",
-          "url": "assets/uploads/500t-janfev26/02.webp",
-          "largura": "metade",
-          "proporcao": "3:2"
-        },
-        {
-          "tipo": "midia",
-          "url": "assets/uploads/500t-janfev26/03.webp",
+          "url": "assets/uploads/500t-janfev26/07.webp",
           "largura": "inteira",
           "proporcao": "3:2"
         },
         {
           "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/02.webp",
+          "largura": "terco",
+          "proporcao": "3:2"
+        },
+        {
+          "tipo": "midia",
           "url": "assets/uploads/500t-janfev26/04.webp",
+          "largura": "terco",
+          "proporcao": "3:2"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/03.webp",
+          "largura": "terco",
+          "proporcao": "3:2"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/01.webp",
+          "largura": "inteira",
+          "proporcao": "3:2"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/06.webp",
+          "largura": "terco",
+          "proporcao": "3:2"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/08.webp",
           "largura": "terco",
           "proporcao": "3:2"
         },
@@ -252,32 +270,8 @@
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/500t-janfev26/06.webp",
-          "largura": "terco",
-          "proporcao": "3:2"
-        },
-        {
-          "tipo": "midia",
-          "url": "assets/uploads/500t-janfev26/07.webp",
-          "largura": "metade",
-          "proporcao": "3:2"
-        },
-        {
-          "tipo": "midia",
-          "url": "assets/uploads/500t-janfev26/08.webp",
-          "largura": "metade",
-          "proporcao": "3:2"
-        },
-        {
-          "tipo": "midia",
-          "url": "assets/uploads/500t-janfev26/09.webp",
+          "url": "assets/uploads/500t-janfev26/13.webp",
           "largura": "inteira",
-          "proporcao": "3:2"
-        },
-        {
-          "tipo": "midia",
-          "url": "assets/uploads/500t-janfev26/10.webp",
-          "largura": "terco",
           "proporcao": "3:2"
         },
         {
@@ -288,13 +282,19 @@
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/500t-janfev26/12.webp",
+          "url": "assets/uploads/500t-janfev26/10.webp",
           "largura": "terco",
           "proporcao": "3:2"
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/500t-janfev26/13.webp",
+          "url": "assets/uploads/500t-janfev26/09.webp",
+          "largura": "terco",
+          "proporcao": "3:2"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/500t-janfev26/12.webp",
           "largura": "metade",
           "proporcao": "3:2"
         },
@@ -304,7 +304,8 @@
           "largura": "metade",
           "proporcao": "3:2"
         }
-      ]
+      ],
+      "texto": "Fotos tiradas em Florianópolis, Sul da ilha.\nSobreposições com texturas da praia."
     },
     {
       "titulo": "Double X",
