@@ -11,8 +11,8 @@ const FIX_KEY = `<a href="https://github.com/settings/personal-access-tokens" ta
 
 const COLORS = ['#71db99', '#fd4a4a', '#ff23be', '#ffc12d', '#5bbec5', '#94e1f8', '#fe6623', '#fbf96c'];
 const CATEGORIES = ['Agência', 'Fotografia', 'Outros'];
-const WIDTHS = [['inteira', 'Linha inteira', '100%'], ['dois-tercos', 'Dois terços', '66%'], ['metade', 'Metade', '50%'], ['terco', 'Um terço', '33%']];
-const SHAPES = [['auto', 'Original'], ['16:9', '16:9'], ['3:2', '3:2'], ['1:1', 'Quadrado'], ['4:5', '4:5'], ['2:3', '2:3'], ['9:16', '9:16']];
+const WIDTHS = [['inteira', 'Linha inteira', '100%'], ['dois-tercos', 'Dois terços', '66%'], ['metade', 'Metade', '50%'], ['terco', 'Um terço', '33%'], ['quarto', 'Um quarto', '25%']];
+const SHAPES = [['auto', 'Original'], ['16:9', '16:9'], ['3:2', '3:2'], ['1:1', 'Quadrado'], ['4:5', '4:5'], ['2:3', '2:3'], ['9:16', '9:16'], ['25:18', 'Caderno aberto'], ['25:36', 'Página de caderno']];
 const MB = 1024 * 1024, LIMIT = 1024 * MB;  // o GitHub Pages aceita sites de até 1 GB
 
 const $ = s => document.querySelector(s);

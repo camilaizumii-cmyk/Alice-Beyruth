@@ -128,7 +128,7 @@ function home() {
 }
 
 const ARROW = '<svg class="arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M.6 7h12.8M8.4 2l5 5-5 5"/></svg>';
-const SIZES = ['metade', 'terco', 'dois-tercos'];
+const SIZES = ['metade', 'terco', 'quarto', 'dois-tercos'];
 function casePage(p) {
   let slot = 0;
   const blocks = p.blocks.map(b => {
