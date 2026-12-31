@@ -392,8 +392,8 @@
       "blocos": [
         {
           "tipo": "midia",
-          "url": "assets/uploads/kodakgold-out25/01.webp",
-          "largura": "metade",
+          "url": "assets/uploads/kodakgold-out25/03.webp",
+          "largura": "inteira",
           "proporcao": "3:2"
         },
         {
@@ -404,8 +404,8 @@
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/kodakgold-out25/03.webp",
-          "largura": "inteira",
+          "url": "assets/uploads/kodakgold-out25/01.webp",
+          "largura": "metade",
           "proporcao": "3:2"
         },
         {
@@ -422,7 +422,7 @@
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/kodakgold-out25/06.webp",
+          "url": "assets/uploads/kodakgold-out25/08.webp",
           "largura": "terco",
           "proporcao": "3:2"
         },
@@ -434,7 +434,7 @@
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/kodakgold-out25/08.webp",
+          "url": "assets/uploads/kodakgold-out25/06.webp",
           "largura": "metade",
           "proporcao": "3:2"
         },
@@ -444,7 +444,8 @@
           "largura": "inteira",
           "proporcao": "3:2"
         }
-      ]
+      ],
+      "texto": "Fica a dica pra não sopar filme com chá, vinho, vinagre, detergente, sal e shoyu.\nA ganância tem preço kkkk."
     },
     {
       "titulo": "Kodak Gold / dupla exposição",
