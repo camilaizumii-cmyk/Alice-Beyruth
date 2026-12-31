@@ -623,51 +623,267 @@
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/sketchbook-25-26/01.webp",
           "largura": "inteira",
-          "proporcao": "3:2"
+          "proporcao": "25:18"
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/sketchbook-25-26/02.webp",
           "largura": "metade",
-          "proporcao": "4:5"
+          "proporcao": "25:18"
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/sketchbook-25-26/03.webp",
           "largura": "metade",
-          "proporcao": "4:5"
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/04.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/05.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/06.webp",
+          "largura": "metade",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/07.webp",
+          "largura": "metade",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/08.webp",
+          "largura": "metade",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/09.webp",
+          "largura": "metade",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/10.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/11.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/12.webp",
+          "largura": "terco",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/13.webp",
+          "largura": "terco",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/14.webp",
+          "largura": "terco",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/15.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/16.webp",
+          "largura": "metade",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/17.webp",
+          "largura": "metade",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/18.webp",
+          "largura": "dois-tercos",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/19.webp",
+          "largura": "terco",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/20.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/21.webp",
+          "largura": "metade",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/22.webp",
+          "largura": "metade",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/23.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/24.webp",
+          "largura": "metade",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/25.webp",
+          "largura": "quarto",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/sketchbook-25-26/26.webp",
+          "largura": "quarto",
+          "proporcao": "25:36"
         }
       ]
     },
     {
-      "titulo": "Caderno Hahnemühle A5, 140 g/m²",
-      "slug": "sketchbook-24",
+      "titulo": "Outros cadernos",
+      "slug": "outros-cadernos",
       "visivel": true,
-      "ano": "24",
-      "cliente": "Sketchbook",
+      "ano": "SEM DATA",
+      "cliente": "Sketchbook e folhas soltas",
       "categoria": "Outros",
-      "capa": "",
+      "capa": "assets/uploads/galeria/outros-cadernos.webp",
       "cor": "#e65710",
       "blocos": [
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/outros-cadernos/01.webp",
+          "largura": "metade",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/outros-cadernos/02.webp",
+          "largura": "metade",
+          "proporcao": "25:36"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/outros-cadernos/03.webp",
+          "largura": "metade",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/outros-cadernos/04.webp",
+          "largura": "metade",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/outros-cadernos/05.webp",
           "largura": "inteira",
-          "proporcao": "3:2"
+          "proporcao": "25:18"
         },
         {
           "tipo": "midia",
-          "url": "",
-          "largura": "metade",
-          "proporcao": "4:5"
+          "url": "assets/uploads/outros-cadernos/06.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
         },
         {
           "tipo": "midia",
-          "url": "",
+          "url": "assets/uploads/outros-cadernos/07.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/outros-cadernos/08.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        }
+      ]
+    },
+    {
+      "titulo": "Carimbos",
+      "slug": "carimbos",
+      "visivel": true,
+      "ano": "SEM DATA",
+      "cliente": "Placas de linóleo",
+      "categoria": "Outros",
+      "capa": "assets/uploads/galeria/carimbos.webp",
+      "cor": "#ff23be",
+      "blocos": [
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/carimbos/01.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/carimbos/02.webp",
+          "largura": "inteira",
+          "proporcao": "6:7"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/carimbos/03.webp",
           "largura": "metade",
-          "proporcao": "4:5"
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/carimbos/04.webp",
+          "largura": "metade",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/carimbos/05.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
+        },
+        {
+          "tipo": "midia",
+          "url": "assets/uploads/carimbos/06.webp",
+          "largura": "inteira",
+          "proporcao": "25:18"
         }
       ]
     }

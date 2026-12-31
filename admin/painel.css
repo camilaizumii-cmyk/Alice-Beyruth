@@ -125,11 +125,12 @@ summary{cursor:pointer;font-weight:600}
 details.panel{display:block}
 details>*+*{margin-top:16px}
 
-.blocks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
-.blocks>*{grid-column:span 6;cursor:pointer}
-.blocks>.metade{grid-column:span 3}
-.blocks>.terco{grid-column:span 2}
-.blocks>.dois-tercos{grid-column:span 4}
+.blocks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px}
+.blocks>*{grid-column:span 12;cursor:pointer}
+.blocks>.metade{grid-column:span 6}
+.blocks>.terco{grid-column:span 4}
+.blocks>.quarto{grid-column:span 3}
+.blocks>.dois-tercos{grid-column:span 8}
 .blocks>.media{overflow:visible;user-select:none;-webkit-user-select:none}
 .blocks>.on{outline:3px solid var(--go);outline-offset:1px;z-index:2}
 @media (hover:hover){.blocks>[data-drag]:not(.on):hover{outline:2px solid var(--ink)}}
