@@ -318,19 +318,25 @@
       "blocos": [
         {
           "tipo": "midia",
+          "url": "assets/uploads/doublex-dezfev25/03.webp",
+          "largura": "inteira",
+          "proporcao": "3:2"
+        },
+        {
+          "tipo": "midia",
           "url": "assets/uploads/doublex-dezfev25/01.webp",
           "largura": "metade",
           "proporcao": "3:2"
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/doublex-dezfev25/02.webp",
+          "url": "assets/uploads/doublex-dezfev25/07.webp",
           "largura": "metade",
           "proporcao": "3:2"
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/doublex-dezfev25/03.webp",
+          "url": "assets/uploads/doublex-dezfev25/02.webp",
           "largura": "inteira",
           "proporcao": "3:2"
         },
@@ -348,20 +354,14 @@
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/doublex-dezfev25/06.webp",
+          "url": "assets/uploads/doublex-dezfev25/08.webp",
           "largura": "terco",
           "proporcao": "3:2"
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/doublex-dezfev25/07.webp",
-          "largura": "metade",
-          "proporcao": "3:2"
-        },
-        {
-          "tipo": "midia",
-          "url": "assets/uploads/doublex-dezfev25/08.webp",
-          "largura": "metade",
+          "url": "assets/uploads/doublex-dezfev25/06.webp",
+          "largura": "inteira",
           "proporcao": "3:2"
         },
         {
@@ -376,7 +376,8 @@
           "largura": "metade",
           "proporcao": "3:2"
         }
-      ]
+      ],
+      "texto": "Fotos tiradas no último ensaio da Dragões da Real na quadra antes do desfile no Carnaval\n+ primos da minha namorada pescando."
     },
     {
       "titulo": "Kodak Gold / sopado",
