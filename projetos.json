@@ -862,8 +862,8 @@
         {
           "tipo": "midia",
           "url": "assets/uploads/carimbos/02.webp",
-          "largura": "inteira",
-          "proporcao": "6:7"
+          "largura": "dois-tercos",
+          "proporcao": "auto"
         },
         {
           "tipo": "midia",
@@ -879,14 +879,14 @@
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/carimbos/05.webp",
-          "largura": "inteira",
+          "url": "assets/uploads/carimbos/06.webp",
+          "largura": "metade",
           "proporcao": "25:18"
         },
         {
           "tipo": "midia",
-          "url": "assets/uploads/carimbos/06.webp",
-          "largura": "inteira",
+          "url": "assets/uploads/carimbos/05.webp",
+          "largura": "metade",
           "proporcao": "25:18"
         }
       ]
